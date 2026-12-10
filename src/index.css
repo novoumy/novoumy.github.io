@@ -11,25 +11,26 @@
    ================================================================== */
 :root {
   /* Surfaces: outer desk -> window -> card -> raised */
-  --desk: #1A1030;            --desk-rgb: 26 16 48;
-  --surface: #2A2140;         --surface-rgb: 42 33 64;      /* main window */
-  --surface-2: #332950;       --surface-2-rgb: 51 41 80;    /* cards, panels, inactive tabs */
-  --surface-3: #3E3360;       --surface-3-rgb: 62 51 96;    /* raised / hover fill */
+  --desk: #1A1030;            --desk-rgb: 26 16 48;         /* outer starry grid (unchanged) */
+  --surface: #463A69;         --surface-rgb: 70 58 105;     /* main window: medium violet-plum slate */
+  --surface-2: #504373;       --surface-2-rgb: 80 67 115;   /* contact box, panels, inactive tabs */
+  --surface-3: #5B4E80;       --surface-3-rgb: 91 78 128;   /* link/social/spec tiles, raised fills */
   /* Lines */
-  --edge: #5C4A8A;            --edge-rgb: 92 74 138;        /* crisp card border */
-  --line: #463A68;            --line-rgb: 70 58 104;        /* subtle / dashed / inactive border */
-  --shadow: #120A22;          --shadow-rgb: 18 10 34;       /* pixel drop shadows */
+  --edge: #8170AE;            --edge-rgb: 129 112 174;        /* crisp card border */
+  --line: #65578C;            --line-rgb: 101 87 140;        /* subtle / dashed / inactive border */
+  --shadow: #1E1436;          --shadow-rgb: 30 20 54;       /* pixel drop shadows */
   /* Text */
-  --ink: #EFE9FB;             --ink-rgb: 239 233 251;
-  --ink-dim: #BBAFD8;         --ink-dim-rgb: 187 175 216;
+  --ink: #ECE3E8;             --ink-rgb: 236 227 232;       /* soft warm off-white */
+  --ink-dim: #CFC3DD;         --ink-dim-rgb: 207 195 221;   /* muted lavender light */
+  --icon: #DCCFE5;            --icon-rgb: 220 207 229;      /* tinted icon fill, a step softer than text */
   /* Brand */
   --primary: #624494;         --primary-rgb: 98 68 148;
   --primary-hi: #8E6BC9;      --primary-hi-rgb: 142 107 201;  /* hover / focus ring / glyphs on dark */
-  --primary-soft: #46356E;    --primary-soft-rgb: 70 53 110;  /* hover tint behind text */
+  --primary-soft: #6B5A96;    --primary-soft-rgb: 107 90 150;  /* hover tint behind text */
   --maroon: #47252C;          --maroon-rgb: 71 37 44;         /* badge / tag fill */
-  --maroon-hi: #8C4555;       --maroon-hi-rgb: 140 69 85;     /* maroon line that reads on dark */
+  --maroon-hi: #A0566A;       --maroon-hi-rgb: 160 86 106;     /* maroon line that reads on dark */
   /* Folder icons (two-tone, value-inverted so they read on the dark window) */
-  --folder-body: #DCD0F5;
+  --folder-body: #D8CCE4;
   --folder-accent: var(--primary);
   /* Pixel-art palette, frozen at the original values so the scenes keep their look */
   --art-cream: #F5F1FF; --art-lavender: #241645; --art-wine: #3A2272; --art-rose: #B8A2F2; --art-pink: #D6C9F8;
@@ -847,7 +848,7 @@ html, body {
 }
 
 h1, h2, h3, .font-pixel {
-  text-shadow: 0 0 6px rgb(var(--glow) / 0.4);
+  text-shadow: 0 0 5px rgb(var(--glow) / 0.2);
 }
 
 /* ---- Frosted glass containers ---- */
@@ -929,8 +930,8 @@ h1, h2, h3, .font-pixel {
    ETHEREAL PASS — lighter, airier, more luminous.
    ================================================================== */
 :root {
-  --glass: rgb(var(--surface-rgb) / 0.9);
-  --glass-strong: rgb(var(--surface-2-rgb) / 0.94);
+  --glass: rgb(var(--surface-rgb) / 0.95);
+  --glass-strong: rgb(var(--surface-2-rgb) / 0.97);
   --glass-blur: blur(18px) saturate(130%);
 }
 html, body {
@@ -961,7 +962,7 @@ html, body {
 .pixel-frame { box-shadow: 0 0 0 2px var(--primary), 0 0 0 4px var(--shadow), 0 0 28px 4px rgb(var(--amethyst) / 0.5), 0 0 80px 16px rgb(var(--amethyst) / 0.22) !important; }
 .kinetic-words { background: linear-gradient(90deg, rgb(var(--primary-rgb) / 0.45), rgb(var(--primary-rgb) / 0.65), rgb(var(--primary-rgb) / 0.45)); }
 .bg-r-panel, .r-box { background-color: rgb(var(--surface-2-rgb) / 0.96); }
-h1, h2, h3, .font-pixel { text-shadow: 0 0 6px rgb(var(--glow) / 0.35); }
+h1, h2, h3, .font-pixel { text-shadow: 0 0 5px rgb(var(--glow) / 0.2); }
 
 /* new profile photo: soft glowing halo instead of a hard pixel frame */
 .main-profile-avatar {
@@ -1053,3 +1054,7 @@ html[data-folder-view='open'] .animate-float-particle { animation-play-state: pa
 
 /* Pixel-tile hover in lite mode keeps the crisp maroon ring without animating. */
 html[data-perf='lite'] .pixel-tile-interactive:hover { box-shadow: 0 0 0 2px rgb(var(--maroon-hi-rgb)); }
+
+/* Softer icons: social/spec/tab glyphs use a tinted light instead of stark white; arrows stay muted. */
+.pixel-icon-well-social > svg, .pixel-icon-well-email > svg, [role="tab"] svg, .spec-card svg, .r-titlebar svg { color: var(--icon); }
+.pixel-tile-interactive > svg { color: var(--ink-dim); }
