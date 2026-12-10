@@ -12,13 +12,13 @@
 :root {
   /* Surfaces: outer desk -> window -> card -> raised */
   --desk: #1A1030;            --desk-rgb: 26 16 48;         /* outer starry grid (unchanged) */
-  --surface: #463A69;         --surface-rgb: 70 58 105;     /* main window: medium violet-plum slate */
-  --surface-2: #504373;       --surface-2-rgb: 80 67 115;   /* contact box, panels, inactive tabs */
-  --surface-3: #5B4E80;       --surface-3-rgb: 91 78 128;   /* link/social/spec tiles, raised fills */
+  --surface: #53396A;         --surface-rgb: 83 57 106;     /* main window: medium violet-plum slate */
+  --surface-2: #5D4274;       --surface-2-rgb: 93 66 116;   /* contact box, panels, inactive tabs */
+  --surface-3: #684D81;       --surface-3-rgb: 104 77 129;   /* link/social/spec tiles, raised fills */
   /* Lines */
-  --edge: #8170AE;            --edge-rgb: 129 112 174;        /* crisp card border */
-  --line: #65578C;            --line-rgb: 101 87 140;        /* subtle / dashed / inactive border */
-  --shadow: #1E1436;          --shadow-rgb: 30 20 54;       /* pixel drop shadows */
+  --edge: #926EB0;            --edge-rgb: 146 110 176;        /* crisp card border */
+  --line: #73568D;            --line-rgb: 115 86 141;        /* subtle / dashed / inactive border */
+  --shadow: #271337;          --shadow-rgb: 39 19 55;       /* pixel drop shadows */
   /* Text */
   --ink: #ECE3E8;             --ink-rgb: 236 227 232;       /* soft warm off-white */
   --ink-dim: #CFC3DD;         --ink-dim-rgb: 207 195 221;   /* muted lavender light */
@@ -26,7 +26,7 @@
   /* Brand */
   --primary: #624494;         --primary-rgb: 98 68 148;
   --primary-hi: #8E6BC9;      --primary-hi-rgb: 142 107 201;  /* hover / focus ring / glyphs on dark */
-  --primary-soft: #6B5A96;    --primary-soft-rgb: 107 90 150;  /* hover tint behind text */
+  --primary-soft: #7B5898;    --primary-soft-rgb: 123 88 152;  /* hover tint behind text */
   --maroon: #47252C;          --maroon-rgb: 71 37 44;         /* badge / tag fill */
   --maroon-hi: #A0566A;       --maroon-hi-rgb: 160 86 106;     /* maroon line that reads on dark */
   /* Folder icons (two-tone, value-inverted so they read on the dark window) */
