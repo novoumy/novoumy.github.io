@@ -1,9 +1,9 @@
 /* Main tab: status bars, animated pixel divider, centred profile. */
-:root { --status-pink: #D6C9F8; }
+:root { --status-pink: var(--primary); }
 
 .main-playground {
-  background: var(--cool-white);
-  color: var(--wine);
+  background: var(--surface);
+  color: var(--ink);
 }
 
 /* ---------- Status bars ----------
@@ -71,7 +71,7 @@
   text-align: left;
   overflow: hidden;
 }
-/* Symmetric stepped frame (wine, then rose). */
+/* Symmetric stepped frame (edge, then primary). */
 .main-profile-avatar {
   display: block;
   width: 144px;
@@ -79,10 +79,10 @@
   margin: 8px;
   flex: none;
   object-fit: cover;
-  background: var(--cool-white);
+  background: var(--surface-2);
   box-shadow:
-    0 -4px 0 0 var(--wine), 0 4px 0 0 var(--wine), -4px 0 0 0 var(--wine), 4px 0 0 0 var(--wine),
-    0 -8px 0 0 var(--rose), 0 8px 0 0 var(--rose), -8px 0 0 0 var(--rose), 8px 0 0 0 var(--rose);
+    0 -4px 0 0 var(--edge), 0 4px 0 0 var(--edge), -4px 0 0 0 var(--edge), 4px 0 0 0 var(--edge),
+    0 -8px 0 0 var(--primary), 0 8px 0 0 var(--primary), -8px 0 0 0 var(--primary), 8px 0 0 0 var(--primary);
 }
 .main-profile-text {
   display: flex;
@@ -98,7 +98,7 @@
   font-size: 10px;
   line-height: 1.6;
   letter-spacing: 0.08em;
-  color: var(--lavender);
+  color: var(--primary-hi);
 }
 .main-profile-name {
   margin: 0;
@@ -119,7 +119,7 @@
   line-height: 1.2;
   letter-spacing: 0.03em;
   text-align: left;
-  color: #4A3288;
+  color: var(--ink-dim);
 }
 .main-profile-bio p { margin: 0; }
 
@@ -146,7 +146,7 @@
 }
 
 /* Selected MAIN tab: exactly the soft pink of the top / bottom status bars. */
-[role='tab'][aria-selected='true'][aria-label='Main'] { background-color: var(--status-pink) !important; }
+[role='tab'][aria-selected='true'][aria-label='Main'] { background-color: var(--status-pink) !important; color: var(--ink) !important; }
 
 
 /* ======================================================================================================

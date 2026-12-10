@@ -53,7 +53,7 @@ const PC_CLASS: Record<string, string> = { '#': 'pc-w', w: 'pc-w', p: 'pc-p', c:
 
 function SpecsHero() {
   return (
-    <section className="pixel-tile flex items-center gap-4 overflow-hidden bg-[#ECE6FF] p-4 sm:gap-6 sm:p-5">
+    <section className="pixel-tile flex items-center gap-4 overflow-hidden bg-surface-2 p-4 sm:gap-6 sm:p-5">
       <div className="camp-scene" aria-hidden="true">
         <span className="camp-star" style={{ left: '14%', top: '16%' }} />
         <span className="camp-star" style={{ left: '78%', top: '10%' }} />
@@ -89,9 +89,9 @@ export default function SpecsView() {
         <section key={group.title} className="min-w-0 w-full max-w-full">
           {/* Same divider as the Socials menu */}
           <div className="mb-5 flex items-center gap-3">
-            <span aria-hidden="true" className="h-1 flex-1 bg-rose" />
+            <span aria-hidden="true" className="h-1 flex-1 bg-primary-soft" />
             <h2 className="font-pixel text-[8px] uppercase leading-none">{group.title}</h2>
-            <span aria-hidden="true" className="h-1 flex-1 bg-rose" />
+            <span aria-hidden="true" className="h-1 flex-1 bg-primary-soft" />
           </div>
 
           <ul className="grid min-w-0 grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2">
@@ -104,13 +104,13 @@ export default function SpecsView() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${part.name} on ${part.linkLabel}, opens in a new tab`}
-                    className="spec-card pixel-tile pixel-tile-interactive group relative box-border flex h-full min-w-0 items-center gap-4 bg-pink-soft p-4 pr-9 outline-none [--card-accent:var(--rose)] hover:bg-rose focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-wine"
+                    className="spec-card pixel-tile pixel-tile-interactive group relative box-border flex h-full min-w-0 items-center gap-4 bg-surface-2 p-4 pr-9 outline-none [--card-accent:var(--primary)] hover:bg-primary-soft focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-primary-hi"
                     style={{ ['--i' as string]: i } as CSSProperties}
                   >
                     <SpecPixelIcon name={iconFor(part.label)} size={48} className="spec-icon shrink-0" />
 
                     <span className="flex min-w-0 flex-1 flex-col gap-1.5">
-                      <span className="truncate font-pixel text-[8px] uppercase leading-none text-wine/70">{part.label}</span>
+                      <span className="truncate font-pixel text-[8px] uppercase leading-none text-ink-dim">{part.label}</span>
                       <span className="break-words text-[21px] leading-[1.05] [overflow-wrap:anywhere]">{part.name}</span>
                       {part.detail && (
                         <span className="break-words text-[18px] leading-tight opacity-70 [overflow-wrap:anywhere]">{part.detail}</span>

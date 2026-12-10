@@ -130,7 +130,7 @@ export default function MediaView({ onClose }: MediaViewerProps) {
 
       <div id="media-filters" className={['flex flex-col gap-4', filtersOpen ? '' : 'max-sm:hidden'].join(' ')}>
       <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch">
-        <label className="relative flex min-w-0 flex-1 items-center border-2 border-wine bg-r-bg focus-within:shadow-[4px_4px_0_0_var(--rose)]">
+        <label className="relative flex min-w-0 flex-1 items-center border-2 border-edge bg-r-bg focus-within:shadow-[4px_4px_0_0_var(--maroon-hi)]">
           <span className="sr-only">Search titles</span>
           <Search size={18} strokeWidth={3} aria-hidden="true" className="pointer-events-none absolute left-3 text-r-dim" />
           <input
@@ -179,12 +179,12 @@ export default function MediaView({ onClose }: MediaViewerProps) {
                 className={[
                   'flex shrink-0 items-center gap-2 border-2 px-3 py-2.5 font-pixel text-[9px] uppercase transition-colors duration-150',
                   active
-                    ? 'border-wine bg-wine text-cool-white'
-                    : 'border-rose bg-r-bg text-r-text hover:bg-rose hover:text-wine',
+                    ? 'border-primary-hi bg-primary text-ink'
+                    : 'border-line bg-r-bg text-r-text hover:border-maroon-hi hover:bg-primary-soft hover:text-ink',
                 ].join(' ')}
               >
                 {option.label}
-                <span className={active ? 'text-cool-white/70' : 'text-r-dim'}>{counts[option.value] ?? 0}</span>
+                <span className={active ? 'text-ink/70' : 'text-r-dim'}>{counts[option.value] ?? 0}</span>
               </button>
             );
           })}
@@ -202,7 +202,7 @@ export default function MediaView({ onClose }: MediaViewerProps) {
       <div ref={bodyRef} className="w-full">
         {/* Intro card, same style as the boxes on the main page */}
         <aside className="pixel-tile mb-8 bg-r-bg lg:mb-10">
-          <h3 className="bg-wine px-3 py-2.5 text-[9px] uppercase leading-none text-cool-white sm:text-[10px]">&gt; media_archive</h3>
+          <h3 className="bg-primary px-3 py-2.5 text-[9px] uppercase leading-none text-ink sm:text-[10px]">&gt; media_archive</h3>
           <div className="flex min-w-0 flex-col gap-1 px-3 py-3 sm:px-4">
             <p className="text-[21px] leading-[1.3] text-r-text sm:text-[22px]">
               Everything I&apos;ve watched, read, and binged—all in one place.
@@ -214,7 +214,7 @@ export default function MediaView({ onClose }: MediaViewerProps) {
         </aside>
 
             {visible.length === 0 ? (
-              <div className="flex flex-col items-center gap-5 border-2 border-dashed border-rose px-5 py-16 text-center">
+              <div className="flex flex-col items-center gap-5 border-2 border-dashed border-line px-5 py-16 text-center">
                 <p className="font-pixel text-[11px] uppercase leading-[1.8] text-r-text">No results</p>
                 <p className="text-r-dim">
                   {query.trim() ? `Nothing matches "${query.trim()}"` : 'Nothing here yet'}
@@ -258,7 +258,7 @@ function MediaCard({ item }: { item: MediaItem }) {
           alt={`${item.title} poster`}
           loading="lazy"
           decoding="async"
-          className="aspect-[2/3] w-full border-2 border-wine bg-r-panel object-cover"
+          className="aspect-[2/3] w-full border-2 border-edge bg-r-panel object-cover"
         />
       </div>
       <div className="flex flex-wrap items-center gap-2">

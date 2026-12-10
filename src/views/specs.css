@@ -5,10 +5,10 @@
   shape-rendering: crispEdges;
   image-rendering: pixelated;
 }
-.pc-sprite .pc-w { fill: var(--wine); }
-.pc-sprite .pc-p { fill: #D6C9F8; }
-.pc-sprite .pc-c { fill: var(--cool-white); }
-.pc-sprite .pc-r { fill: var(--rose); }
-.pc-sprite .pc-led { fill: var(--rose); animation: pc-blink 1.4s steps(1) infinite; }
-@keyframes pc-blink { 0%, 55% { fill: var(--rose); } 56%, 100% { fill: var(--cool-white); } }
+.pc-sprite .pc-w { fill: var(--art-wine); }
+.pc-sprite .pc-p { fill: var(--art-pink); }
+.pc-sprite .pc-c { fill: var(--art-cream); }
+.pc-sprite .pc-r { fill: var(--art-rose); }
+.pc-sprite .pc-led { fill: var(--art-rose); animation: pc-blink 1.4s steps(1) infinite; }
+@keyframes pc-blink { 0%, 55% { fill: var(--art-rose); } 56%, 100% { fill: var(--art-cream); } }
 @media (prefers-reduced-motion: reduce) { .pc-sprite .pc-led { animation: none; } }

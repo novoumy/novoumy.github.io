@@ -159,7 +159,7 @@ export default function App() {
           <section
             data-compact={activeId === 'main'}
             className={[
-              'pixel-frame relative mt-1 flex min-h-0 flex-col bg-cool-white text-wine',
+              'pixel-frame relative mt-1 flex min-h-0 flex-col bg-surface text-ink',
               portrait ? 'aspect-[3/4]' : 'aspect-[4/3]',
             ].join(' ')}
           >

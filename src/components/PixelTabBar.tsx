@@ -44,8 +44,8 @@ export default function PixelTabBar({ tabs, activeId, onSelect }: PixelTabBarPro
               'pixel-tile relative flex min-w-0 flex-none items-center justify-center gap-1 whitespace-nowrap px-[5px] py-2 font-pixel text-[8px] uppercase leading-tight',
               'min-[860px]:gap-2 min-[860px]:px-3 min-[860px]:text-[11px]',
               active
-                ? 'tab-pop translate-y-1 bg-white text-wine'
-                : 'bg-lavender text-cool-white hover:bg-rose hover:text-wine',
+                ? 'tab-pop translate-y-1 bg-primary text-ink'
+                : 'bg-surface-2 text-ink hover:border-maroon-hi hover:bg-primary-soft hover:text-ink',
             ].join(' ')}
           >
             {burst?.id === tab.id && <span key={burst.n} className="tab-burst" aria-hidden="true" />}

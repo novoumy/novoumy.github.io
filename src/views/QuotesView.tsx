@@ -57,7 +57,7 @@ export default function QuotesView({ onClose }: { onClose: () => void }) {
           onClick={roll}
           data-sfx="roll"
           disabled={quotes.length === 0}
-          className="r-btn group !gap-4 !px-6 !py-5 !text-[11px] !shadow-[6px_6px_0_0_var(--wine)] active:!shadow-none sm:!text-[13px]"
+          className="r-btn group !gap-4 !px-6 !py-5 !text-[11px] !shadow-[6px_6px_0_0_var(--shadow)] active:!shadow-none sm:!text-[13px]"
         >
           <span key={rolls} className={['block', rolls > 0 ? 'die-roll' : ''].join(' ')}>
             <PixelDie className="h-10 w-10 sm:h-12 sm:w-12" />
@@ -80,20 +80,20 @@ export default function QuotesView({ onClose }: { onClose: () => void }) {
               <figure
                 key={isActive ? `on-${rolls}` : 'off'}
                 className={[
-                  'quote-card flex w-full flex-col border-2 border-wine bg-r-bg transition-opacity duration-300',
+                  'quote-card flex w-full flex-col border-2 border-edge bg-r-bg transition-opacity duration-300',
                   isActive ? 'quote-pulse' : active !== null ? 'opacity-40' : '',
                 ].join(' ')}
               >
-                <div className="flex items-center justify-between gap-3 bg-wine px-4 py-2 font-pixel text-[8px] uppercase text-cool-white">
+                <div className="flex items-center justify-between gap-3 bg-primary px-4 py-2 font-pixel text-[8px] uppercase text-ink">
                   <span>LOG_{String(index + 1).padStart(3, '0')}.TXT</span>
-                  <span aria-hidden="true" className="block h-2 w-2 bg-rose" />
+                  <span aria-hidden="true" className="block h-2 w-2 bg-primary-soft" />
                 </div>
                 <div className="flex flex-1 flex-col gap-4 px-5 pb-5 pt-4">
-                  <span aria-hidden="true" className="r-glow font-pixel text-[26px] leading-none text-rose">
+                  <span aria-hidden="true" className="r-glow font-pixel text-[26px] leading-none text-primary-hi">
                     &ldquo;
                   </span>
                   <blockquote className="-mt-2 flex-1 text-[27px] leading-[1.25] text-r-text">{quote.text}</blockquote>
-                  <figcaption className="mt-2 font-pixel text-[9px] uppercase leading-[1.6] text-wine">
+                  <figcaption className="mt-2 font-pixel text-[9px] uppercase leading-[1.6] text-ink">
                     -- {quote.author}
                   </figcaption>
                 </div>

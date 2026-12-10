@@ -101,7 +101,8 @@ function fillGrid(grid: Uint8Array, cols: number, H: number, seed: number, now: 
 // at one alpha (every pixel is written exactly once, nothing stacks), so there is no seam or colour step where the
 // bar turns into waves. The bars in main.css are transparent; the glass behind shows through identically.
 // KEEP IN SYNC with the inline copy in public/404.html.
-var BAND_EDGE = [225, 212, 255, 0.45], BAND_MID = [205, 185, 255, 0.6], BAND_RIM = [168, 145, 230, 0.7];
+// Plum theme: #624494 band, brighter purple rim (no maroon wash across the card).
+var BAND_EDGE = [98, 68, 148, 0.42], BAND_MID = [122, 88, 179, 0.55], BAND_RIM = [142, 107, 201, 0.8];
 
 type Item = { canvas: HTMLCanvasElement; seed: number; position: 'top' | 'bottom'; ctx: CanvasRenderingContext2D | null; grid: Uint8Array | null; img: ImageData | null; cols: number; rows: number; band: Uint8ClampedArray | null; rim: Uint8ClampedArray; w: number; h: number; barH: number; dirty: boolean; ro: ResizeObserver | null };
 let registry: Item[] = [], running = false, lastDraw = 0;

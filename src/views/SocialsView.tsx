@@ -61,7 +61,7 @@ function Sprite({ rows, offsetY = 0, className }: { rows: string[]; offsetY?: nu
 
 function CampfireHero() {
   return (
-    <section className="pixel-tile flex items-center gap-4 overflow-hidden bg-[#ECE6FF] p-4 sm:gap-6 sm:p-5">
+    <section className="pixel-tile flex items-center gap-4 overflow-hidden bg-surface-2 p-4 sm:gap-6 sm:p-5">
       <div className="camp-scene" aria-hidden="true">
         <span className="camp-star" style={{ left: '14%', top: '16%' }} />
         <span className="camp-star" style={{ left: '78%', top: '10%' }} />
@@ -99,9 +99,9 @@ export default function SocialsView() {
 
       {/* Divider */}
       <div className="flex items-center gap-3" aria-hidden="true">
-        <span className="h-1 flex-1 bg-rose" />
+        <span className="h-1 flex-1 bg-primary-soft" />
         <span className="font-pixel text-[8px] uppercase leading-none">Links</span>
-        <span className="h-1 flex-1 bg-rose" />
+        <span className="h-1 flex-1 bg-primary-soft" />
       </div>
 
       {/* Link slots */}
@@ -113,7 +113,7 @@ export default function SocialsView() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${social.platform}${social.handle ? ` (${social.handle})` : ''}, opens in a new tab`}
-              className="pixel-tile pixel-tile-interactive group relative flex w-full min-w-0 flex-col items-center gap-3 bg-pink-soft px-2 pb-4 pt-5 text-center [--r-accent:var(--rose)] hover:bg-rose max-sm:gap-2 max-sm:pb-3 max-sm:pt-4"
+              className="pixel-tile pixel-tile-interactive group relative flex w-full min-w-0 flex-col items-center gap-3 bg-surface-2 px-2 pb-4 pt-5 text-center [--r-accent:var(--primary)] hover:bg-primary-soft max-sm:gap-2 max-sm:pb-3 max-sm:pt-4"
             >
               <span className="pixel-icon-well pixel-icon-well-social">
                 <SocialGlyph social={social} className="h-11 w-11 shrink-0 sm:h-12 sm:w-12" />
@@ -131,7 +131,7 @@ export default function SocialsView() {
 
       {/* Email: one row with open + copy */}
       {email && email.handle && (
-        <section className="pixel-tile flex flex-col gap-3 bg-[#ECE6FF] p-3 sm:flex-row sm:items-center sm:gap-4 sm:p-4">
+        <section className="pixel-tile flex flex-col gap-3 bg-surface-2 p-3 sm:flex-row sm:items-center sm:gap-4 sm:p-4">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <span className="pixel-icon-well pixel-icon-well-email">
               <SocialGlyph social={email} className="h-10 w-10 shrink-0" />
@@ -155,7 +155,7 @@ export default function SocialsView() {
               data-copied={address.copied}
               onClick={() => address.copy(email.handle as string)}
               aria-label="Copy email address"
-              className="pixel-btn !py-3 min-w-[104px] flex-1 !text-[9px] data-[copied=true]:!bg-rose data-[copied=true]:!text-wine sm:flex-none"
+              className="pixel-btn !py-3 min-w-[104px] flex-1 !text-[9px] data-[copied=true]:!bg-primary-soft data-[copied=true]:!text-ink sm:flex-none"
             >
               {address.copied ? (
                 <>

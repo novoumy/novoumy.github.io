@@ -81,13 +81,13 @@ export default function RetroOverlay({ label, meta, onClose, children, toolbar, 
       ].join(' ')}
     >
       <div
-        className="r-window pixel-frame animate-overlay-in relative mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 flex-col bg-[var(--r-bg,var(--cool-white))]"
+        className="r-window pixel-frame animate-overlay-in relative mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 flex-col bg-[var(--r-bg,var(--surface))]"
       >
         <header className="r-titlebar flex shrink-0 items-center justify-between gap-3 px-3 py-2.5 sm:px-5 sm:py-3">
           <div onClick={onClose} className="flex min-w-0 cursor-pointer items-center gap-3 sm:gap-4">
             {accent && (
-              <span className="shrink-0 bg-cool-white p-1 max-sm:hidden" aria-hidden="true">
-                <PixelIcon name={accent} size={24} className="block h-6 w-6 text-wine" />
+              <span className="shrink-0 bg-surface p-1 max-sm:hidden" aria-hidden="true">
+                <PixelIcon name={accent} size={24} className="block h-6 w-6 text-ink" />
               </span>
             )}
             <h2 className="min-w-0 truncate text-[10px] uppercase sm:text-[13px]">
@@ -95,12 +95,12 @@ export default function RetroOverlay({ label, meta, onClose, children, toolbar, 
                 type="button"
                 data-no-sfx
                 aria-label={`Close ${label.toLowerCase()}`}
-                className="cursor-pointer truncate border-0 bg-transparent p-0 text-left uppercase text-cool-white outline-none [font:inherit] focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
+                className="cursor-pointer truncate border-0 bg-transparent p-0 text-left uppercase text-ink outline-none [font:inherit] focus-visible:underline focus-visible:decoration-2 focus-visible:underline-offset-4"
               >
                 &gt; {label}
               </button>
             </h2>
-            {meta && <span className="hidden shrink-0 font-pixel text-[8px] uppercase text-rose sm:inline">// {meta}</span>}
+            {meta && <span className="hidden shrink-0 font-pixel text-[8px] uppercase text-ink-dim sm:inline">// {meta}</span>}
           </div>
           <div className="relative z-30 flex shrink-0 items-center gap-2">
             <SoundToggle className="flex" variant="folder" />
@@ -111,7 +111,7 @@ export default function RetroOverlay({ label, meta, onClose, children, toolbar, 
           </div>
         </header>
 
-        {toolbar && <div className="shrink-0 border-b-4 border-rose/70 bg-r-panel px-4 py-4 max-sm:py-3 sm:px-7">{toolbar}</div>}
+        {toolbar && <div className="shrink-0 border-b-4 border-line bg-r-panel px-4 py-4 max-sm:py-3 sm:px-7">{toolbar}</div>}
 
         <div className="relative flex min-h-0 flex-1">
           {side && (
@@ -119,7 +119,7 @@ export default function RetroOverlay({ label, meta, onClose, children, toolbar, 
               ref={sideRef}
               aria-hidden={!sideOpen}
               className={[
-                'pixel-scroll absolute inset-y-0 left-0 z-20 w-full overflow-y-auto overscroll-contain border-r-4 border-rose bg-r-bg transition-transform duration-300 ease-out sm:w-[420px]',
+                'pixel-scroll absolute inset-y-0 left-0 z-20 w-full overflow-y-auto overscroll-contain border-r-4 border-line bg-r-bg transition-transform duration-300 ease-out sm:w-[420px]',
                 sideOpen ? 'translate-x-0' : '-translate-x-full',
               ].join(' ')}
             >

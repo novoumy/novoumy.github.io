@@ -29,8 +29,8 @@ function InterestFolderIcon({ name, size = 80, className }: InterestFolderIconPr
       focusable="false"
       className={className}
     >
-      <path d={paths.accent} fill="var(--r-accent, var(--rose))" />
-      <path d={paths.body} fill="var(--wine)" />
+      <path d={paths.accent} fill="var(--folder-accent)" />
+      <path d={paths.body} fill="var(--folder-body)" />
     </svg>
   );
 }

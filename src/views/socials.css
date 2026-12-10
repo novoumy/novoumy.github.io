@@ -8,16 +8,16 @@
   display: grid;
   place-items: end center;
   overflow: hidden;
-  background: var(--lavender);
+  background: var(--art-lavender);
   box-shadow:
-    0 -4px 0 0 var(--wine), 0 4px 0 0 var(--wine),
-    -4px 0 0 0 var(--wine), 4px 0 0 0 var(--wine);
+    0 -4px 0 0 var(--edge), 0 4px 0 0 var(--edge),
+    -4px 0 0 0 var(--edge), 4px 0 0 0 var(--edge);
 }
 .camp-fire { width: calc(var(--px) * 16); height: calc(var(--px) * 13); shape-rendering: crispEdges; image-rendering: pixelated; }
-.camp-fire .cf-r { fill: var(--rose); }
-.camp-fire .cf-c { fill: var(--cool-white); }
-.camp-fire .cf-w { fill: var(--wine); }
-.camp-fire .cf-l { fill: var(--lavender); }
+.camp-fire .cf-r { fill: var(--art-rose); }
+.camp-fire .cf-c { fill: var(--art-cream); }
+.camp-fire .cf-w { fill: var(--art-wine); }
+.camp-fire .cf-l { fill: var(--art-lavender); }
 .camp-fire .cf-ground { fill: #4E3A86; }
 .camp-fire .flame-b { animation: camp-flame 0.7s steps(1) infinite; }
 .camp-fire .flame-a { animation: camp-flame 0.7s steps(1) infinite reverse; }
@@ -26,16 +26,16 @@
 .camp-star, .camp-spark {
   position: absolute;
   width: 3px; height: 3px;
-  background: var(--cool-white);
+  background: var(--art-cream);
 }
 .camp-star { animation: camp-twinkle 2.4s steps(1) infinite; }
 .camp-star:nth-child(2) { animation-delay: -0.8s; }
 .camp-star:nth-child(3) { animation-delay: -1.6s; }
 @keyframes camp-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
-.camp-spark { background: var(--rose); bottom: 46px; animation: camp-rise 2.2s steps(8) infinite; opacity: 0; }
+.camp-spark { background: var(--art-rose); bottom: 46px; animation: camp-rise 2.2s steps(8) infinite; opacity: 0; }
 .camp-spark:nth-child(4) { left: 44%; animation-delay: -0.6s; }
 .camp-spark:nth-child(5) { left: 56%; animation-delay: -1.3s; }
-.camp-spark:nth-child(6) { left: 50%; animation-delay: -1.9s; background: var(--cool-white); }
+.camp-spark:nth-child(6) { left: 50%; animation-delay: -1.9s; background: var(--art-cream); }
 @keyframes camp-rise {
   0% { transform: translate(0, 0); opacity: 0; }
   15% { opacity: 1; }

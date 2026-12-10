@@ -6,7 +6,34 @@
    becomes content-sized, which pushes the bottom status bar off screen. */
 .h-dvh { height: 100vh; height: 100dvh; }
 
+/* ==================================================================
+   PLUM THEME TOKENS — unified around #624494 (primary) and #47252C (maroon accent).
+   ================================================================== */
 :root {
+  /* Surfaces: outer desk -> window -> card -> raised */
+  --desk: #1A1030;            --desk-rgb: 26 16 48;
+  --surface: #2A2140;         --surface-rgb: 42 33 64;      /* main window */
+  --surface-2: #332950;       --surface-2-rgb: 51 41 80;    /* cards, panels, inactive tabs */
+  --surface-3: #3E3360;       --surface-3-rgb: 62 51 96;    /* raised / hover fill */
+  /* Lines */
+  --edge: #5C4A8A;            --edge-rgb: 92 74 138;        /* crisp card border */
+  --line: #463A68;            --line-rgb: 70 58 104;        /* subtle / dashed / inactive border */
+  --shadow: #120A22;          --shadow-rgb: 18 10 34;       /* pixel drop shadows */
+  /* Text */
+  --ink: #EFE9FB;             --ink-rgb: 239 233 251;
+  --ink-dim: #BBAFD8;         --ink-dim-rgb: 187 175 216;
+  /* Brand */
+  --primary: #624494;         --primary-rgb: 98 68 148;
+  --primary-hi: #8E6BC9;      --primary-hi-rgb: 142 107 201;  /* hover / focus ring / glyphs on dark */
+  --primary-soft: #46356E;    --primary-soft-rgb: 70 53 110;  /* hover tint behind text */
+  --maroon: #47252C;          --maroon-rgb: 71 37 44;         /* badge / tag fill */
+  --maroon-hi: #8C4555;       --maroon-hi-rgb: 140 69 85;     /* maroon line that reads on dark */
+  /* Folder icons (two-tone, value-inverted so they read on the dark window) */
+  --folder-body: #DCD0F5;
+  --folder-accent: var(--primary);
+  /* Pixel-art palette, frozen at the original values so the scenes keep their look */
+  --art-cream: #F5F1FF; --art-lavender: #241645; --art-wine: #3A2272; --art-rose: #B8A2F2; --art-pink: #D6C9F8;
+
   --cool-white: #F5F1FF;
   --cool-white-rgb: 245 241 255;
   --lavender: #241645;
@@ -27,12 +54,13 @@
 
   /* Never white: the page behind the stage is always the lavender desk, even during overscroll / bar resizes. */
   html {
-    background-color: var(--lavender);
-    color-scheme: light;
+    background-color: var(--desk);
+    color-scheme: dark;
   }
 
   body {
-    @apply bg-lavender font-body text-wine antialiased;
+    @apply font-body text-ink antialiased;
+    background-color: var(--desk);
     font-size: 22px;
     line-height: 1.5;
   }
@@ -51,28 +79,28 @@
      Pale pink style matching the main site.
      ------------------------------------------------------------------ */
   .retro-theme {
-    --r-bg: var(--cool-white);
-    --r-bg-rgb: var(--cool-white-rgb);
-    --r-panel: #EFE8FF;
-    --r-panel-rgb: 239 232 255;
-    --r-raised: #E2D6FF;
-    --r-raised-rgb: 226 214 255;
-    --r-line: var(--rose);
-    --r-line-rgb: var(--rose-rgb);
-    --r-line-hi: var(--wine);
-    --r-line-hi-rgb: var(--wine-rgb);
-    --r-text: var(--wine);
-    --r-text-rgb: var(--wine-rgb);
-    --r-dim: var(--lavender);
-    --r-dim-rgb: var(--lavender-rgb);
-    --r-accent: var(--rose);
-    --r-accent-dim: #7D66C9;
-    --r-accent-dim-rgb: 125 102 201;
-    --r-accent-rgb: var(--rose-rgb);
+    --r-bg: var(--surface);
+    --r-bg-rgb: var(--surface-rgb);
+    --r-panel: var(--surface-2);
+    --r-panel-rgb: var(--surface-2-rgb);
+    --r-raised: var(--surface-3);
+    --r-raised-rgb: var(--surface-3-rgb);
+    --r-line: var(--line);
+    --r-line-rgb: var(--line-rgb);
+    --r-line-hi: var(--edge);
+    --r-line-hi-rgb: var(--edge-rgb);
+    --r-text: var(--ink);
+    --r-text-rgb: var(--ink-rgb);
+    --r-dim: var(--ink-dim);
+    --r-dim-rgb: var(--ink-dim-rgb);
+    --r-accent: var(--primary);
+    --r-accent-dim: var(--primary-soft);
+    --r-accent-dim-rgb: var(--primary-soft-rgb);
+    --r-accent-rgb: var(--primary-rgb);
     --r-vinyl: #140B2E;
     --r-vinyl-groove: #24164A;
     --r-vinyl-edge: #2A1A55;
-    color-scheme: light;
+    color-scheme: dark;
     background: var(--r-bg);
     color: var(--r-text);
     font-family: 'VT323', monospace;
@@ -83,41 +111,41 @@
   .accent-media,
   .accent-games,
   .accent-quotes {
-    --r-accent: var(--rose);
-    --r-accent-dim: #7D66C9;
-    --r-accent-rgb: 205 158 186;
+    --r-accent: var(--primary);
+    --r-accent-dim: var(--primary-soft);
+    --r-accent-rgb: var(--primary-rgb);
   }
 
   .retro-theme ::selection {
-    background: var(--rose);
-    color: var(--wine);
+    background: var(--primary);
+    color: var(--ink);
   }
 
   .retro-theme .pixel-scroll {
-    scrollbar-color: var(--wine) var(--rose);
+    scrollbar-color: var(--primary) var(--surface-2);
   }
 
   .retro-theme .pixel-scroll::-webkit-scrollbar-track {
-    background: var(--rose);
+    background: var(--surface-2);
   }
 
   .retro-theme .pixel-scroll::-webkit-scrollbar-thumb {
-    background: var(--wine);
-    border: 2px solid var(--rose);
+    background: var(--primary);
+    border: 2px solid var(--surface-2);
   }
 
   .r-desk {
-    background: rgb(var(--lavender-rgb) / 0.45);
+    background: rgb(var(--desk-rgb) / 0.55);
   }
 
   .r-window {
-    background: var(--cool-white);
-    color: var(--wine);
+    background: var(--surface);
+    color: var(--ink);
   }
 
   .r-titlebar {
-    background: var(--wine);
-    color: var(--cool-white);
+    background: var(--primary);
+    color: var(--ink);
   }
 
   .r-close {
@@ -125,9 +153,9 @@
     align-items: center;
     gap: 6px;
     padding: 6px 10px;
-    background: var(--rose);
-    color: var(--wine);
-    border: 2px solid var(--cool-white);
+    background: var(--surface);
+    color: var(--ink);
+    border: 2px solid var(--ink-dim);
     font-family: 'Press Start 2P', monospace;
     font-size: 8px;
     line-height: 1;
@@ -138,8 +166,9 @@
 
   .r-close:hover,
   .r-close:focus-visible {
-    background: var(--cool-white);
-    color: var(--wine);
+    background: var(--maroon);
+    color: var(--ink);
+    border-color: var(--maroon-hi);
     outline: none;
   }
 
@@ -150,9 +179,9 @@
     gap: 8px;
     min-height: 40px;
     padding: 8px 10px;
-    background: var(--cool-white);
-    color: var(--wine);
-    border: 2px solid var(--wine);
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 2px solid var(--edge);
     font-family: 'Press Start 2P', monospace;
     font-size: 8px;
     line-height: 1.2;
@@ -163,8 +192,9 @@
 
   .r-link:hover,
   .r-link:focus-visible {
-    background: var(--rose);
-    box-shadow: 4px 4px 0 0 var(--wine);
+    background: var(--primary-soft);
+    border-color: var(--maroon-hi);
+    box-shadow: 4px 4px 0 0 var(--shadow);
     transform: translate(-2px, -2px);
     outline: none;
   }
@@ -172,7 +202,7 @@
   /* Crisp 2px pixel border with a hard offset shadow. */
   .r-box {
     background: var(--r-panel);
-    border: 2px solid var(--wine);
+    border: 2px solid var(--edge);
     transition:
       border-color 150ms steps(2),
       background-color 150ms steps(2),
@@ -182,8 +212,8 @@
 
   .r-box-hover:hover,
   .r-box-hover:focus-visible {
-    border-color: var(--wine);
-    box-shadow: 4px 4px 0 0 var(--rose);
+    border-color: var(--maroon-hi);
+    box-shadow: 4px 4px 0 0 var(--shadow);
     transform: translate(-2px, -2px);
     outline: none;
   }
@@ -194,9 +224,9 @@
     justify-content: center;
     gap: 8px;
     padding: 10px 14px;
-    background: var(--cool-white);
-    color: var(--wine);
-    border: 2px solid var(--wine);
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 2px solid var(--edge);
     font-family: 'Press Start 2P', monospace;
     font-size: 10px;
     line-height: 1;
@@ -211,10 +241,10 @@
 
   .r-btn:hover,
   .r-btn:focus-visible {
-    background: var(--rose);
-    color: var(--wine);
-    border-color: var(--wine);
-    box-shadow: 4px 4px 0 0 var(--wine);
+    background: var(--primary);
+    color: var(--ink);
+    border-color: var(--primary-hi);
+    box-shadow: 4px 4px 0 0 var(--shadow);
     outline: none;
   }
 
@@ -226,9 +256,9 @@
   .r-tag {
     display: inline-block;
     padding: 5px 7px;
-    background: var(--cool-white);
-    color: var(--wine);
-    border: 2px solid var(--rose);
+    background: var(--maroon);
+    color: var(--ink);
+    border: 2px solid var(--maroon-hi);
     font-family: 'Press Start 2P', monospace;
     font-size: 8px;
     line-height: 1;
@@ -237,7 +267,7 @@
   }
 
   .r-glow {
-    text-shadow: 2px 2px 0 rgb(var(--rose-rgb) / 0.55);
+    text-shadow: 2px 2px 0 rgb(var(--primary-rgb) / 0.75);
   }
 
   .r-caret::after {
@@ -260,12 +290,12 @@
   /* Rolled quote card ("spotlight"): blinks bright, pops forward with a big pixel ring + glow, holds,
      then settles back. The 3s length must match SPOTLIGHT_MS in QuotesView.tsx. */
   @keyframes quote-pulse {
-    0%   { transform: scale(0.96); background-color: var(--r-accent); box-shadow: 0 0 0 4px var(--wine), 0 0 0 0 var(--r-accent); }
-    5%   { transform: scale(1.08); background-color: var(--cool-white); box-shadow: 0 0 0 4px var(--r-accent), 0 0 0 10px var(--wine), 0 0 40px 16px rgb(var(--r-accent-rgb) / 0.9); }
+    0%   { transform: scale(0.96); background-color: var(--r-accent); box-shadow: 0 0 0 4px var(--maroon-hi), 0 0 0 0 var(--r-accent); }
+    5%   { transform: scale(1.08); background-color: var(--surface-3); box-shadow: 0 0 0 4px var(--r-accent), 0 0 0 10px var(--maroon-hi), 0 0 40px 16px rgb(var(--r-accent-rgb) / 0.9); }
     10%  { transform: scale(1.05); background-color: var(--r-accent); }
-    15%  { transform: scale(1.08); background-color: var(--cool-white); }
+    15%  { transform: scale(1.08); background-color: var(--surface-3); }
     20%  { transform: scale(1.05); background-color: var(--r-accent); }
-    25%, 82% { transform: scale(1.05); background-color: var(--r-raised); box-shadow: 0 0 0 4px var(--r-accent), 0 0 0 8px var(--wine), 0 0 32px 12px rgb(var(--r-accent-rgb) / 0.7); }
+    25%, 82% { transform: scale(1.05); background-color: var(--r-raised); box-shadow: 0 0 0 4px var(--r-accent), 0 0 0 8px var(--maroon-hi), 0 0 32px 12px rgb(var(--r-accent-rgb) / 0.7); }
     100% { transform: scale(1); background-color: var(--r-bg); box-shadow: 0 0 0 0 transparent; }
   }
 
@@ -275,27 +305,27 @@
     /* Static look (also what shows with reduced motion, where the animation is switched off). */
     transform: scale(1.05);
     background: var(--r-raised);
-    box-shadow: 0 0 0 4px var(--r-accent), 0 0 0 8px var(--wine), 0 0 32px 12px rgb(var(--r-accent-rgb) / 0.7);
+    box-shadow: 0 0 0 4px var(--r-accent), 0 0 0 8px var(--maroon-hi), 0 0 32px 12px rgb(var(--r-accent-rgb) / 0.7);
     animation: quote-pulse 3s ease-out both;
   }
 
   /* Large stepped frame: wine outline and pixel drop shadow. */
   .pixel-frame {
     box-shadow:
-      0 -4px 0 0 var(--wine),
-      0 4px 0 0 var(--wine),
-      -4px 0 0 0 var(--wine),
-      4px 0 0 0 var(--wine),
-      8px 8px 0 0 var(--wine);
+      0 -4px 0 0 var(--primary),
+      0 4px 0 0 var(--primary),
+      -4px 0 0 0 var(--primary),
+      4px 0 0 0 var(--primary),
+      8px 8px 0 0 var(--shadow);
   }
 
   /* Small stepped outline used for cards, rows and tiles. */
   .pixel-tile {
     box-shadow:
-      0 -4px 0 0 var(--wine),
-      0 4px 0 0 var(--wine),
-      -4px 0 0 0 var(--wine),
-      4px 0 0 0 var(--wine);
+      0 -4px 0 0 var(--edge),
+      0 4px 0 0 var(--edge),
+      -4px 0 0 0 var(--edge),
+      4px 0 0 0 var(--edge);
     transition:
       transform 150ms steps(2),
       box-shadow 150ms steps(2),
@@ -305,11 +335,11 @@
   .pixel-tile-interactive:hover {
     transform: translate(-4px, -4px);
     box-shadow:
-      0 -4px 0 0 var(--wine),
-      0 4px 0 0 var(--wine),
-      -4px 0 0 0 var(--wine),
-      4px 0 0 0 var(--wine),
-      8px 8px 0 0 var(--rose);
+      0 -4px 0 0 var(--maroon-hi),
+      0 4px 0 0 var(--maroon-hi),
+      -4px 0 0 0 var(--maroon-hi),
+      4px 0 0 0 var(--maroon-hi),
+      8px 8px 0 0 var(--shadow);
   }
 
   .pixel-tile-interactive:active {
@@ -319,19 +349,19 @@
   /* Wine button with stepped (pixel) corners: a 4px outline built from four axis-aligned box-shadows, so every
      edge and corner is crisp (no diagonal clip-path). */
   .pixel-btn {
-    @apply inline-flex items-center justify-center gap-2 bg-wine font-pixel text-[10px] uppercase text-cool-white;
+    @apply inline-flex items-center justify-center gap-2 bg-primary font-pixel text-[10px] uppercase text-ink;
     margin: 4px;
     padding: 10px 14px;
     box-shadow:
-      0 -4px 0 0 var(--wine),
-      0 4px 0 0 var(--wine),
-      -4px 0 0 0 var(--wine),
-      4px 0 0 0 var(--wine);
+      0 -4px 0 0 var(--primary-hi),
+      0 4px 0 0 var(--primary-hi),
+      -4px 0 0 0 var(--primary-hi),
+      4px 0 0 0 var(--primary-hi);
     transition: background-color 150ms, color 150ms, transform 100ms steps(2);
   }
 
   .pixel-btn:hover {
-    @apply bg-rose text-wine;
+    @apply bg-primary-hi text-ink;
   }
 
   .pixel-btn:active {
@@ -394,23 +424,23 @@
   }
 
   .volume-range:focus-visible {
-    outline: 3px solid var(--wine);
+    outline: 3px solid var(--primary-hi);
     outline-offset: 2px;
   }
 
   .volume-range::-webkit-slider-runnable-track {
     height: 8px;
     background:
-      linear-gradient(var(--wine), var(--wine)) 50% 50% / 2px 14px no-repeat,
-      linear-gradient(to right, var(--wine) var(--fill), var(--rose) var(--fill));
+      linear-gradient(var(--edge), var(--edge)) 50% 50% / 2px 14px no-repeat,
+      linear-gradient(to right, var(--primary) var(--fill), var(--surface-3) var(--fill));
     border: 0;
   }
 
   .volume-range::-moz-range-track {
     height: 8px;
     background:
-      linear-gradient(var(--wine), var(--wine)) 50% 50% / 2px 14px no-repeat,
-      linear-gradient(to right, var(--wine) var(--fill), var(--rose) var(--fill));
+      linear-gradient(var(--edge), var(--edge)) 50% 50% / 2px 14px no-repeat,
+      linear-gradient(to right, var(--primary) var(--fill), var(--surface-3) var(--fill));
     border: 0;
   }
 
@@ -419,16 +449,16 @@
     width: 14px;
     height: 20px;
     margin-top: -6px;
-    background: var(--lavender);
-    border: 3px solid var(--wine);
+    background: var(--ink);
+    border: 3px solid var(--primary);
     border-radius: 0;
   }
 
   .volume-range::-moz-range-thumb {
     width: 8px;
     height: 14px;
-    background: var(--lavender);
-    border: 3px solid var(--wine);
+    background: var(--ink);
+    border: 3px solid var(--primary);
     border-radius: 0;
   }
 
@@ -448,7 +478,7 @@
   /* Thin pixel scrollbar that matches the palette. */
   .pixel-scroll {
     scrollbar-width: thin;
-    scrollbar-color: var(--wine) var(--rose);
+    scrollbar-color: var(--primary) var(--surface-2);
   }
 
   .pixel-scroll::-webkit-scrollbar {
@@ -456,12 +486,12 @@
   }
 
   .pixel-scroll::-webkit-scrollbar-track {
-    background: var(--rose);
+    background: var(--surface-2);
   }
 
   .pixel-scroll::-webkit-scrollbar-thumb {
-    background: var(--wine);
-    border: 2px solid var(--rose);
+    background: var(--primary);
+    border: 2px solid var(--surface-2);
   }
 
   .blink-arrow {
@@ -499,7 +529,7 @@
     width: 124px;
     height: 124px;
     object-fit: cover;
-    border: 2px solid var(--wine);
+    border: 2px solid var(--edge);
     background: var(--r-panel);
     z-index: 2;
   }
@@ -639,8 +669,8 @@
   content: '';
   position: absolute;
   inset: -2px;
-  border: 3px solid var(--rose);
-  box-shadow: 0 0 0 2px var(--wine);
+  border: 3px solid var(--primary-hi);
+  box-shadow: 0 0 0 2px var(--maroon-hi);
   animation: tab-ring 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -655,8 +685,8 @@
   margin: -2px 0 0 -2px;
   background: transparent;
   box-shadow:
-    0 0 0 0 var(--rose), 0 0 0 0 var(--wine), 0 0 0 0 var(--rose),
-    0 0 0 0 var(--wine), 0 0 0 0 var(--rose), 0 0 0 0 var(--wine);
+    0 0 0 0 var(--primary-hi), 0 0 0 0 var(--maroon-hi), 0 0 0 0 var(--primary-hi),
+    0 0 0 0 var(--maroon-hi), 0 0 0 0 var(--primary-hi), 0 0 0 0 var(--maroon-hi);
   animation: tab-sparks 560ms cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
 }
 
@@ -670,8 +700,8 @@
   100% {
     opacity: 0;
     box-shadow:
-      -34px -18px 0 0 var(--rose), 34px -18px 0 0 var(--wine), -40px 10px 0 0 var(--wine),
-      40px 10px 0 0 var(--rose), -10px -28px 0 0 var(--wine), 12px 26px 0 0 var(--rose);
+      -34px -18px 0 0 var(--primary-hi), 34px -18px 0 0 var(--maroon-hi), -40px 10px 0 0 var(--maroon-hi),
+      40px 10px 0 0 var(--primary-hi), -10px -28px 0 0 var(--maroon-hi), 12px 26px 0 0 var(--primary-hi);
   }
 }
 
@@ -798,26 +828,26 @@ html[data-folder-transition='true'] .animate-overlay-in > * {
    sizes, aspect ratios or grid structure.
    ================================================================== */
 :root {
-  --glow: 196 170 255;           /* luminous lavender */
-  --amethyst: 124 84 220;        /* glass tint */
-  --glass: rgb(245 241 255 / 0.62);
-  --glass-strong: rgb(245 241 255 / 0.78);
+  --glow: var(--primary-hi-rgb);   /* soft purple glow (#8E6BC9) */
+  --amethyst: var(--primary-rgb);  /* #624494 */
+  --glass: rgb(var(--surface-rgb) / 0.9);
+  --glass-strong: rgb(var(--surface-2-rgb) / 0.94);
   --glass-blur: blur(14px) saturate(140%);
-  --glow-line: 0 0 0 1.5px rgb(var(--glow) / 0.85), 0 0 14px 2px rgb(var(--glow) / 0.45), inset 0 0 18px rgb(255 255 255 / 0.35);
-  --glow-pulse: 0 0 0 1.5px rgb(var(--glow) / 1), 0 0 22px 6px rgb(var(--amethyst) / 0.55), 0 0 44px 10px rgb(var(--glow) / 0.3), inset 0 0 20px rgb(255 255 255 / 0.5);
+  --glow-line: 0 0 0 2px rgb(var(--edge-rgb)), 0 0 12px 1px rgb(var(--glow) / 0.16);
+  --glow-pulse: 0 0 0 2px rgb(var(--maroon-hi-rgb)), 0 0 18px 3px rgb(var(--amethyst) / 0.45);
   --backdrop-grid: #CBB8FF;
 }
 
 html, body {
   background:
-    radial-gradient(ellipse 60% 45% at 18% 22%, rgb(150 90 255 / 0.38), transparent 70%),
-    radial-gradient(ellipse 55% 50% at 85% 78%, rgb(214 140 255 / 0.28), transparent 70%),
-    radial-gradient(ellipse 80% 60% at 50% 50%, rgb(70 40 150 / 0.55), transparent 80%),
-    linear-gradient(160deg, #1A0F38 0%, #2B1858 50%, #160C30 100%) fixed;
+    radial-gradient(ellipse 60% 45% at 18% 22%, rgb(98 68 148 / 0.45), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 85% 78%, rgb(122 88 179 / 0.3), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 50%, rgb(70 48 120 / 0.5), transparent 80%),
+    linear-gradient(160deg, #1A1030 0%, #2A1C4E 50%, #160D2A 100%) fixed;
 }
 
 h1, h2, h3, .font-pixel {
-  text-shadow: 0 0 6px rgb(var(--glow) / 0.55), 0 0 18px rgb(var(--glow) / 0.35);
+  text-shadow: 0 0 6px rgb(var(--glow) / 0.4);
 }
 
 /* ---- Frosted glass containers ---- */
@@ -831,26 +861,29 @@ h1, h2, h3, .font-pixel {
 .retro-theme { background: transparent; }
 .r-desk { background: rgb(20 10 46 / 0.55); }
 .bg-cool-white { background-color: var(--glass-strong); }
-.bg-r-bg { background-color: rgb(245 241 255 / 0.55); }
-.bg-r-panel, .r-box { background-color: rgb(239 232 255 / 0.55); }
-.bg-r-raised { background-color: rgb(226 214 255 / 0.7); }
+.bg-r-bg { background-color: rgb(var(--surface-rgb) / 0.92); }
+.bg-r-panel, .r-box { background-color: rgb(var(--surface-2-rgb) / 0.96); }
+.bg-r-raised { background-color: rgb(var(--surface-3-rgb)); }
 /* (no per-card backdrop-filter: the window behind them is already blurred, and ~200 stacked blurs were the main cost
    of the Media / Music / Games folders) */
 .r-box, .r-tag, .pixel-tile { -webkit-backdrop-filter: none; backdrop-filter: none; }
-.kinetic-words { background: linear-gradient(90deg, rgb(214 201 248 / 0.75), rgb(190 165 255 / 0.85), rgb(214 201 248 / 0.75)); }
-.r-titlebar { background: linear-gradient(90deg, #3A2272, #5B3AA8 50%, #3A2272); text-shadow: 0 0 8px rgb(var(--glow) / 0.8); }
+.kinetic-words { background: linear-gradient(90deg, rgb(var(--primary-rgb) / 0.45), rgb(var(--primary-rgb) / 0.65), rgb(var(--primary-rgb) / 0.45)); }
+/* Titlebar: solid primary with a crisp 2px maroon accent line underneath. */
+.r-titlebar { background: linear-gradient(90deg, #553A82, #624494 50%, #553A82); color: var(--ink); text-shadow: 0 0 6px rgb(var(--shadow-rgb) / 0.6); box-shadow: inset 0 -2px 0 var(--maroon-hi); }
 
 /* ---- Luminous outlines instead of heavy borders ---- */
-.pixel-frame { box-shadow: var(--glow-line), 0 0 60px 8px rgb(var(--amethyst) / 0.35) !important; }
+.pixel-frame { box-shadow: 0 0 0 2px var(--primary), 0 0 0 4px var(--shadow), 0 0 40px 6px rgb(var(--amethyst) / 0.35) !important; }
 .pixel-tile { box-shadow: var(--glow-line); }
-.r-box, .r-link, .r-btn, .vinyl-cover, .r-tag {
-  border-color: rgb(var(--glow) / 0.9) !important;
-  box-shadow: 0 0 10px 1px rgb(var(--glow) / 0.35), inset 0 0 12px rgb(255 255 255 / 0.3);
+.r-box, .r-link, .r-btn, .vinyl-cover {
+  border-color: var(--edge);
+  box-shadow: 0 0 8px 0 rgb(var(--glow) / 0.12);
 }
+.r-tag { border-color: var(--maroon-hi); box-shadow: none; }
 .pixel-btn {
-  background: linear-gradient(135deg, #4A2C8F, #6F4BC9);
-  box-shadow: var(--glow-line);
-  text-shadow: 0 0 6px rgb(var(--glow) / 0.9);
+  background: linear-gradient(135deg, #624494, #7552AE);
+  color: var(--ink);
+  box-shadow: 0 0 0 2px var(--primary-hi);
+  text-shadow: 0 0 4px rgb(var(--shadow-rgb) / 0.6);
 }
 
 /* ---- Radiant interactive states: soft amethyst pulse, no harsh offsets ---- */
@@ -867,10 +900,15 @@ h1, h2, h3, .font-pixel {
 .pixel-tile-interactive:hover,
 .pixel-btn:hover {
   transform: translateY(-2px) !important;
-  background-color: rgb(250 246 255 / 0.85);
+  background-color: var(--primary-soft);
   animation: amethyst-pulse 2.2s ease-in-out infinite;
 }
-.pixel-btn:hover { background: linear-gradient(135deg, #6F4BC9, #9B7BEA); color: #F5F1FF; }
+/* Crisp maroon hover/focus border on bordered controls; primary buttons fill with #624494. */
+.r-link:hover, .r-link:focus-visible,
+.r-btn:hover, .r-btn:focus-visible,
+.r-box-hover:hover, .r-box-hover:focus-visible { border-color: var(--maroon-hi); color: var(--ink); }
+.r-btn:hover, .r-btn:focus-visible { background-color: var(--primary); }
+.pixel-btn:hover { background: linear-gradient(135deg, #7552AE, #8E6BC9); color: var(--ink); }
 .r-close:hover, .r-close:focus-visible { box-shadow: 0 0 14px 3px rgb(var(--glow) / 0.7); }
 [role="tab"]:hover, [role="tab"]:focus-visible { filter: drop-shadow(0 0 8px rgb(var(--glow) / 0.85)); }
 [role="tab"][aria-selected="true"] { filter: drop-shadow(0 0 10px rgb(var(--glow) / 0.9)); }
@@ -891,50 +929,50 @@ h1, h2, h3, .font-pixel {
    ETHEREAL PASS — lighter, airier, more luminous.
    ================================================================== */
 :root {
-  --glass: rgb(240 234 255 / 0.40);
-  --glass-strong: rgb(244 238 255 / 0.55);
-  --glass-blur: blur(22px) saturate(160%) brightness(1.08);
+  --glass: rgb(var(--surface-rgb) / 0.9);
+  --glass-strong: rgb(var(--surface-2-rgb) / 0.94);
+  --glass-blur: blur(18px) saturate(130%);
 }
 html, body {
   background:
-    radial-gradient(ellipse 50% 40% at 15% 18%, rgb(186 140 255 / 0.45), transparent 70%),
-    radial-gradient(ellipse 45% 45% at 88% 82%, rgb(230 170 255 / 0.35), transparent 70%),
-    radial-gradient(ellipse 40% 30% at 70% 15%, rgb(150 200 255 / 0.18), transparent 70%),
-    radial-gradient(ellipse 90% 70% at 50% 55%, rgb(90 55 180 / 0.55), transparent 85%),
-    linear-gradient(165deg, #1C1040 0%, #33206A 50%, #1A0F3A 100%) fixed;
+    radial-gradient(ellipse 50% 40% at 15% 18%, rgb(98 68 148 / 0.5), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 88% 82%, rgb(122 88 179 / 0.35), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 70% 15%, rgb(142 107 201 / 0.14), transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 55%, rgb(70 48 120 / 0.5), transparent 85%),
+    linear-gradient(165deg, #1C1236 0%, #2D1F52 50%, #18102E 100%) fixed;
 }
 /* soft halo of light behind the window */
 .main-playground::before, .r-window::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
   background:
-    radial-gradient(120% 60% at 50% -10%, rgb(255 255 255 / 0.45), transparent 60%),
-    radial-gradient(80% 50% at 50% 110%, rgb(200 170 255 / 0.35), transparent 70%);
+    radial-gradient(120% 60% at 50% -10%, rgb(var(--primary-hi-rgb) / 0.12), transparent 60%);
 }
 /* slow drifting shimmer across the glass */
 .main-playground::after {
   content: ""; position: absolute; inset: 0 -50%; pointer-events: none; z-index: -1;
-  background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 0.16) 50%, transparent 60%);
+  background: linear-gradient(115deg, transparent 40%, rgb(255 255 255 / 0.04) 50%, transparent 60%);
   will-change: transform;
   animation: glass-shimmer 14s ease-in-out infinite;
 }
 @keyframes glass-shimmer { 0%, 100% { transform: translateX(-30%); } 50% { transform: translateX(30%); } }
 .main-playground, .r-window { isolation: isolate; }
 
-.pixel-frame { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.7), 0 0 24px 4px rgb(var(--glow) / 0.55), 0 0 90px 20px rgb(var(--amethyst) / 0.35), inset 0 0 30px rgb(255 255 255 / 0.4) !important; }
-.kinetic-words { background: linear-gradient(90deg, rgb(225 212 255 / 0.45), rgb(205 185 255 / 0.6), rgb(225 212 255 / 0.45)); }
-.bg-r-panel, .r-box { background-color: rgb(244 238 255 / 0.38); }
-h1, h2, h3, .font-pixel { text-shadow: 0 0 4px rgb(255 255 255 / 0.6), 0 0 16px rgb(var(--glow) / 0.7); }
+/* Outer window: #624494 border, dark separation ring, soft purple bloom. */
+.pixel-frame { box-shadow: 0 0 0 2px var(--primary), 0 0 0 4px var(--shadow), 0 0 28px 4px rgb(var(--amethyst) / 0.5), 0 0 80px 16px rgb(var(--amethyst) / 0.22) !important; }
+.kinetic-words { background: linear-gradient(90deg, rgb(var(--primary-rgb) / 0.45), rgb(var(--primary-rgb) / 0.65), rgb(var(--primary-rgb) / 0.45)); }
+.bg-r-panel, .r-box { background-color: rgb(var(--surface-2-rgb) / 0.96); }
+h1, h2, h3, .font-pixel { text-shadow: 0 0 6px rgb(var(--glow) / 0.35); }
 
 /* new profile photo: soft glowing halo instead of a hard pixel frame */
 .main-profile-avatar {
   border-radius: 50%;
   image-rendering: auto;
-  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85), 0 0 18px 4px rgb(var(--glow) / 0.7), 0 0 44px 10px rgb(var(--amethyst) / 0.4) !important;
+  box-shadow: 0 0 0 2px var(--primary-hi), 0 0 18px 4px rgb(var(--glow) / 0.6), 0 0 44px 10px rgb(var(--amethyst) / 0.4) !important;
 }
 /* The breathing halo lives on the wrapper's ::before and only fades (opacity), so it never repaints. */
 .main-profile-avatar-wrap::before {
   content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; z-index: 0;
-  box-shadow: 0 0 0 2px rgb(255 255 255 / 1), 0 0 26px 8px rgb(var(--glow) / 0.95), 0 0 70px 20px rgb(var(--amethyst) / 0.55);
+  box-shadow: 0 0 0 2px var(--primary-hi), 0 0 26px 8px rgb(var(--glow) / 0.8), 0 0 70px 20px rgb(var(--amethyst) / 0.5);
   animation: halo-breathe 6s ease-in-out infinite;
 }
 @keyframes halo-breathe {
@@ -956,8 +994,8 @@ h1, h2, h3, .font-pixel { text-shadow: 0 0 4px rgb(255 255 255 / 0.6), 0 0 16px 
    ================================================================== */
 html[data-perf='lite'] {
   /* No blur behind the glass, so the glass itself is made more opaque to keep text readable. */
-  --glass: rgb(238 231 255 / 0.93);
-  --glass-strong: rgb(242 236 255 / 0.96);
+  --glass: rgb(var(--surface-rgb) / 0.98);
+  --glass-strong: rgb(var(--surface-2-rgb) / 0.99);
   --glass-blur: none;
 }
 html[data-perf='lite'] .main-playground,
@@ -970,14 +1008,14 @@ html[data-perf='lite'] .pixel-tile {
   backdrop-filter: none !important;
 }
 /* Cheaper outlines: no inset glows, smaller blur radii. */
-html[data-perf='lite'] .pixel-frame { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.7), 0 0 20px 2px rgb(var(--glow) / 0.5) !important; }
+html[data-perf='lite'] .pixel-frame { box-shadow: 0 0 0 2px var(--primary), 0 0 0 4px var(--shadow), 0 0 20px 2px rgb(var(--amethyst) / 0.5) !important; }
 html[data-perf='lite'] .pixel-tile,
-html[data-perf='lite'] .pixel-btn { box-shadow: 0 0 0 1.5px rgb(var(--glow) / 0.85); }
+html[data-perf='lite'] .pixel-btn { box-shadow: 0 0 0 2px rgb(var(--edge-rgb)); }
 html[data-perf='lite'] .r-box,
 html[data-perf='lite'] .r-link,
 html[data-perf='lite'] .r-btn,
 html[data-perf='lite'] .vinyl-cover,
-html[data-perf='lite'] .r-tag { box-shadow: 0 0 6px 0 rgb(var(--glow) / 0.4); }
+html[data-perf='lite'] .r-tag { box-shadow: 0 0 6px 0 rgb(var(--glow) / 0.15); }
 html[data-perf='lite'] h1,
 html[data-perf='lite'] h2,
 html[data-perf='lite'] h3,
@@ -987,7 +1025,7 @@ html[data-perf='lite'] .main-playground::after { display: none; }
 html[data-perf='lite'] .main-profile-avatar-wrap::before { display: none; }
 html[data-perf='lite'] .main-profile-avatar {
   animation: none;
-  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.9), 0 0 16px 3px rgb(var(--glow) / 0.8) !important;
+  box-shadow: 0 0 0 2px var(--primary-hi), 0 0 16px 3px rgb(var(--glow) / 0.7) !important;
 }
 html[data-perf='lite'] .r-link:hover, html[data-perf='lite'] .r-btn:hover, html[data-perf='lite'] .r-box-hover:hover,
 html[data-perf='lite'] .pixel-tile-interactive:hover, html[data-perf='lite'] .pixel-btn:hover { animation: none; }
@@ -1012,3 +1050,6 @@ html[data-folder-view='open'] .animate-float-particle { animation-play-state: pa
 /* The profile photo stack: photo above the breathing halo, decoration above the photo. */
 .main-profile-avatar-wrap > .main-profile-avatar { position: relative; z-index: 1; }
 .main-profile-avatar-wrap > .main-profile-avatar-deco { z-index: 2; }
+
+/* Pixel-tile hover in lite mode keeps the crisp maroon ring without animating. */
+html[data-perf='lite'] .pixel-tile-interactive:hover { box-shadow: 0 0 0 2px rgb(var(--maroon-hi-rgb)); }

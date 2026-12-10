@@ -48,12 +48,12 @@ export default function InterestsView({ openId, onOpen }: InterestsViewProps) {
                 onPointerEnter={() => void FOLDERS[item.id].load()}
                 onFocus={() => void FOLDERS[item.id].load()}
                 aria-label={`Open ${item.label}`}
-                className="folder-btn group flex w-full max-w-[150px] flex-col items-center gap-3 outline-none outline-offset-4 focus-visible:outline focus-visible:outline-4 focus-visible:outline-wine"
+                className="folder-btn group flex w-full max-w-[150px] flex-col items-center gap-3 outline-none outline-offset-4 focus-visible:outline focus-visible:outline-4 focus-visible:outline-primary-hi"
               >
                 <span className="flex h-20 w-20 items-center justify-center sm:h-24 sm:w-24">
                   <InterestFolderIcon name={item.id} size={80} className="folder-icon h-20 w-20 sm:h-24 sm:w-24" />
                 </span>
-                <span className="folder-label px-2 py-1 font-pixel text-[10px] uppercase leading-none transition-colors duration-150 group-hover:bg-rose group-hover:text-wine sm:text-[11px]">
+                <span className="folder-label px-2 py-1 font-pixel text-[10px] uppercase leading-none transition-colors duration-150 group-hover:bg-primary-soft group-hover:text-ink sm:text-[11px]">
                   {item.label}
                 </span>
               </button>

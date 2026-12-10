@@ -83,7 +83,7 @@ export default function SoundToggle({ className = '', variant = 'default' }: Sou
         if (!rootRef.current?.contains(e.relatedTarget as Node | null)) closeSoon(CLOSE_DELAY_MS);
       }}
     >
-      <div className="volume-panel pixel-tile bg-cool-white text-wine" data-open={open} aria-hidden={!open}>
+      <div className="volume-panel pixel-tile bg-surface text-ink" data-open={open} aria-hidden={!open}>
         <div className="volume-panel-inner">
           <input
             type="range"
@@ -121,10 +121,10 @@ export default function SoundToggle({ className = '', variant = 'default' }: Sou
         title={silent ? 'Sound off' : `Volume ${shown}%`}
         onClick={onButtonClick}
         className={[
-          'pixel-tile pixel-tile-interactive flex shrink-0 items-center justify-center gap-2 px-2 py-2 text-cool-white min-[860px]:px-3',
+          'pixel-tile pixel-tile-interactive flex shrink-0 items-center justify-center gap-2 px-2 py-2 text-ink min-[860px]:px-3',
           variant === 'folder'
-            ? 'folder-sound-toggle bg-lavender hover:bg-rose hover:text-wine'
-            : 'main-sound-toggle bg-lavender hover:bg-rose hover:text-wine',
+            ? 'folder-sound-toggle bg-surface-2 hover:border-maroon-hi hover:bg-primary-soft hover:text-ink'
+            : 'main-sound-toggle bg-surface-2 hover:border-maroon-hi hover:bg-primary-soft hover:text-ink',
         ].join(' ')}
       >
         {showHint && <span className="blink-arrow hidden font-pixel text-[8px] uppercase leading-none min-[860px]:inline">Tap anywhere for sound</span>}

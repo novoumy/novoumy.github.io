@@ -110,12 +110,12 @@ export default function RetroSelect<T extends string>({ value, options, onChange
         aria-label={`${label}: ${current?.label ?? ''}`}
         onClick={() => (open ? close(false) : openMenu())}
         className={[
-          'flex h-12 w-full cursor-pointer items-center justify-between gap-3 border-2 border-wine pl-3 pr-3 text-left font-body text-[22px] leading-none text-r-text outline-none',
-          open ? 'bg-r-raised shadow-[4px_4px_0_0_var(--rose)]' : 'bg-r-bg hover:bg-r-raised focus-visible:shadow-[4px_4px_0_0_var(--rose)]',
+          'flex h-12 w-full cursor-pointer items-center justify-between gap-3 border-2 border-edge pl-3 pr-3 text-left font-body text-[22px] leading-none text-r-text outline-none',
+          open ? 'bg-r-raised shadow-[4px_4px_0_0_var(--maroon-hi)]' : 'bg-r-bg hover:bg-r-raised focus-visible:shadow-[4px_4px_0_0_var(--maroon-hi)]',
         ].join(' ')}
       >
         <span className="min-w-0 truncate">{current?.label}</span>
-        <Glyph rows={CHEVRON} px={2} className={['shrink-0 text-wine', open ? 'rotate-180' : ''].join(' ')} />
+        <Glyph rows={CHEVRON} px={2} className={['shrink-0 text-ink', open ? 'rotate-180' : ''].join(' ')} />
       </button>
 
       {open && (
@@ -124,7 +124,7 @@ export default function RetroSelect<T extends string>({ value, options, onChange
           id={`${uid}-list`}
           role="listbox"
           aria-label={label}
-          className="absolute left-0 right-0 top-full z-40 mt-2 max-h-[60vh] overflow-y-auto border-2 border-wine bg-r-bg p-1 shadow-[4px_4px_0_0_var(--wine),0_-2px_0_0_var(--wine),0_2px_0_0_var(--wine)]"
+          className="absolute left-0 right-0 top-full z-40 mt-2 max-h-[60vh] overflow-y-auto border-2 border-edge bg-r-bg p-1 shadow-[4px_4px_0_0_var(--shadow),0_-2px_0_0_var(--shadow),0_2px_0_0_var(--shadow)]"
         >
           {options.map((option, index) => {
             const selected = option.value === value;
@@ -139,9 +139,9 @@ export default function RetroSelect<T extends string>({ value, options, onChange
                 className={[
                   'flex min-h-12 cursor-pointer select-none items-center gap-3 px-3 font-body text-[22px] leading-none',
                   selected
-                    ? 'bg-wine text-cool-white'
+                    ? 'bg-primary text-ink'
                     : highlighted
-                      ? 'bg-rose text-wine'
+                      ? 'bg-primary-soft text-ink'
                       : 'text-r-text',
                 ].join(' ')}
               >

@@ -89,8 +89,8 @@ export default function PixelBackdrop() {
           backgroundSize: '32px 32px',
         }}
       />
-      <div className="nebula" style={{ left: '-10%', top: '-10%', width: '55%', height: '55%', background: 'radial-gradient(circle, #8B5CF6, transparent 70%)' }} />
-      <div className="nebula" style={{ right: '-10%', bottom: '-15%', width: '60%', height: '60%', background: 'radial-gradient(circle, #C084FC, transparent 70%)', animationDelay: '-9s' }} />
+      <div className="nebula" style={{ left: '-10%', top: '-10%', width: '55%', height: '55%', background: 'radial-gradient(circle, #624494, transparent 70%)' }} />
+      <div className="nebula" style={{ right: '-10%', bottom: '-15%', width: '60%', height: '60%', background: 'radial-gradient(circle, #8A63C8, transparent 70%)', animationDelay: '-9s' }} />
       {visibleStars.map((s) => (
         <span
           key={`s${s.left}-${s.top}`}
