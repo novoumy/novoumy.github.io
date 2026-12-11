@@ -85,7 +85,7 @@
       @keyframes star-drift { from { translate: 0 0; } to { translate: 40px -120px; } }
       .particle { position: absolute; bottom: -12px; opacity: 0.6; animation: float-particle linear infinite; }
       @keyframes float-particle { from { transform: translateY(0); } to { transform: translateY(-110vh); } }
-      @media (prefers-reduced-motion: reduce) { .stardust, .nebula, .particle, .replica::before, .r-avatar-wrap { position: relative; display: block; width: 144px; height: 144px; margin: 8px; flex: none; }
+      @media (prefers-reduced-motion: reduce) { .stardust, .nebula, .particle { animation: none !important; }
       .r-avatar { animation: none !important; } }
 
       /* Frosted-glass card with a luminous border */
@@ -260,7 +260,7 @@
         display: block;
         width: 144px;
         height: 144px;
-        margin: 0;
+        margin: 0 !important;
         flex: none;
         object-fit: cover;
         border-radius: 50%;
@@ -308,8 +308,8 @@
       .replica[data-mode='portrait'] .r-bar { height: 28px; }
       .replica[data-mode='portrait'] .pixel-divider { --pd-h: 56px; }
       .replica[data-mode='portrait'] .r-center { flex-direction: column; align-items: center; gap: 1rem; padding: 0 1.5rem; text-align: center; }
-      .replica[data-mode='portrait'] .r-avatar-wrap { position: relative; display: block; width: 144px; height: 144px; margin: 8px; flex: none; }
-      .r-avatar { width: 104px; height: 104px; margin: 8px; }
+      .replica[data-mode='portrait'] .r-avatar-wrap { width: 104px; height: 104px; margin: 8px; }
+      .replica[data-mode='portrait'] .r-avatar { width: 104px; height: 104px; }
       .replica[data-mode='portrait'] .r-text { flex: 0 1 auto; width: 100%; max-width: 22rem; align-items: center; gap: 0.5rem; text-align: center; }
       .replica[data-mode='portrait'] .r-hello { font-size: 12px; }
       .replica[data-mode='portrait'] .r-name { font-size: 28px; text-align: center; }
