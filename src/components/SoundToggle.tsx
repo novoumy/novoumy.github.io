@@ -11,7 +11,7 @@ const isTouchOnly = () => window.matchMedia('(hover: none)').matches;
 type SoundToggleProps = { className?: string; variant?: 'default' | 'folder' };
 
 export default function SoundToggle({ className = '', variant = 'default' }: SoundToggleProps) {
-  const { muted, toggleMuted, volume, setVolume, blocked } = useAudio();
+  const { muted, toggleMuted, volume, setVolume } = useAudio();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -19,8 +19,6 @@ export default function SoundToggle({ className = '', variant = 'default' }: Sou
 
   const silent = muted || volume === 0;
   const level: SpeakerLevel = silent ? 'muted' : volume < VOLUME_MAX / 2 ? 'low' : 'high';
-  // Browsers refuse to autoplay sound until the visitor interacts, so nudge them.
-  const showHint = blocked && !silent && !open;
 
   const clearTimer = () => window.clearTimeout(timer.current);
   const closeSoon = (ms: number) => {
@@ -127,7 +125,6 @@ export default function SoundToggle({ className = '', variant = 'default' }: Sou
             : 'main-sound-toggle bg-surface-2 hover:border-maroon-hi hover:bg-primary-soft hover:text-ink',
         ].join(' ')}
       >
-        {showHint && <span className="blink-arrow hidden font-pixel text-[8px] uppercase leading-none min-[860px]:inline">Tap anywhere for sound</span>}
         <PixelSpeaker level={level} size={24} />
       </button>
     </div>
