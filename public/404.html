@@ -685,7 +685,7 @@
 
         // Band tint: the status bar and the waves are painted by ONE canvas in ONE pass from one gradient at one alpha,
         // so there is no seam where the bar turns into waves. Same numbers as src/lib/bubbleBorder.ts.
-        var BAND_EDGE = [98, 68, 148, 0.42], BAND_MID = [122, 88, 179, 0.55], BAND_RIM = [142, 107, 201, 0.8];
+        var BAND_EDGE = [79, 55, 115, 0.42], BAND_MID = [103, 75, 146, 0.55], BAND_RIM = [117, 88, 159, 0.8];
         // (named `looping`, not `running`: `running` is the audio helper above and a var of that name would shadow it)
         var registry = [], looping = false, lastDraw = 0;
         function rgba(c) { return [c[0], c[1], c[2], Math.round(c[3] * 255)]; }
