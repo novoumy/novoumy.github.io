@@ -1,7 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from '@/components/PixelUiIcons';
-import PixelIcon from '@/components/PixelIcon';
 import SoundToggle from '@/components/SoundToggle';
 import type { InterestId } from '@/siteData';
 
@@ -9,7 +8,6 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input, [tabindex]:not([tabin
 
 interface RetroOverlayProps {
   label: string;
-  meta?: string | undefined;
   onClose: () => void;
   children: ReactNode;
   toolbar?: ReactNode | undefined;
@@ -19,7 +17,7 @@ interface RetroOverlayProps {
   onBack?: (() => void) | undefined;
 }
 
-export default function RetroOverlay({ label, meta, onClose, children, toolbar, side, sideOpen = false, accent, onBack }: RetroOverlayProps) {
+export default function RetroOverlay({ label, onClose, children, toolbar, side, sideOpen = false, accent, onBack }: RetroOverlayProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const sideRef = useRef<HTMLElement>(null);
 
@@ -75,21 +73,18 @@ export default function RetroOverlay({ label, meta, onClose, children, toolbar, 
       aria-label={label}
       tabIndex={-1}
       className={[
-        'retro-theme r-desk folder-desk fixed inset-0 z-[100] flex h-dvh w-screen p-3 pb-5 pr-5 outline-none sm:p-6 sm:pb-8 sm:pr-8 lg:p-8 lg:pb-10 lg:pr-10',
+        'retro-theme r-desk folder-desk fixed inset-0 z-[100] flex h-dvh w-screen p-3 pb-5 pr-5 outline-none sm:px-[76px] sm:pt-6 sm:pb-8 lg:px-20 lg:pt-8 lg:pb-10',
         'pt-[max(0.75rem,env(safe-area-inset-top))] max-sm:pb-[max(1.25rem,env(safe-area-inset-bottom))]',
         accent ? `accent-${accent}` : '',
       ].join(' ')}
     >
+      {/* The window plus its standalone close button (above it on narrow screens, beside its top right on wide ones). */}
+      <div className="relative mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 flex-col">
       <div
-        className="r-window pixel-frame animate-overlay-in relative mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 flex-col bg-[var(--r-bg,var(--surface))]"
+        className="r-window pixel-frame animate-overlay-in relative flex min-h-0 w-full flex-1 flex-col bg-[var(--r-bg,var(--surface))]"
       >
         <header className="r-titlebar flex shrink-0 items-center justify-between gap-3 px-3 py-2.5 sm:px-5 sm:py-3">
           <div onClick={onClose} className="flex min-w-0 cursor-pointer items-center gap-3 sm:gap-4">
-            {accent && (
-              <span className="shrink-0 bg-surface p-1 max-sm:hidden" aria-hidden="true">
-                <PixelIcon name={accent} size={24} className="block h-6 w-6 text-ink" />
-              </span>
-            )}
             <h2 className="min-w-0 truncate text-[10px] uppercase sm:text-[13px]">
               <button
                 type="button"
@@ -100,14 +95,9 @@ export default function RetroOverlay({ label, meta, onClose, children, toolbar, 
                 &gt; {label}
               </button>
             </h2>
-            {meta && <span className="hidden shrink-0 font-pixel text-[8px] uppercase text-ink-dim sm:inline">// {meta}</span>}
           </div>
           <div className="relative z-30 flex shrink-0 items-center gap-2">
             <SoundToggle className="flex" variant="folder" />
-            <button type="button" data-no-sfx onClick={onClose} aria-label={`Close ${label.toLowerCase()}`} className="r-close shrink-0">
-              <X size={13} strokeWidth={3} aria-hidden="true" />
-              <span>Close</span>
-            </button>
           </div>
         </header>
 
@@ -133,6 +123,16 @@ export default function RetroOverlay({ label, meta, onClose, children, toolbar, 
             <div className="min-w-0 w-full max-w-full">{children}</div>
           </div>
         </div>
+      </div>
+      <button
+        type="button"
+        data-no-sfx
+        onClick={onClose}
+        aria-label={`Close ${label.toLowerCase()}`}
+        className="r-close folder-close order-first mb-3 h-11 w-11 shrink-0 justify-center self-end !p-0 sm:absolute sm:left-[calc(100%+14px)] sm:top-2 sm:mb-0"
+      >
+        <X size={18} strokeWidth={3} aria-hidden="true" />
+      </button>
       </div>
     </div>,
     document.body,

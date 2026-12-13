@@ -14,7 +14,7 @@ export const quotes: QuoteItem[] = [
     author: 'Franz Kafka',
   },
   {
-    text: 'I think, therefore I am',
+    text: 'Cogito, ergo sum',
     author: 'René Descartes',
   },
   {

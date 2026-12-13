@@ -12,7 +12,6 @@ const TAB_ICON: Record<TabIconName, string> = {
   user: 'tab-main',
   'comment-text': 'tab-socials',
   save: 'tab-interests',
-  cpu: 'tab-specs',
 };
 
 export default function PixelTabIcon({ name, size = 24, className }: PixelTabIconProps) {

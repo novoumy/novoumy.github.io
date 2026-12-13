@@ -111,7 +111,10 @@
   .accent-music,
   .accent-media,
   .accent-games,
-  .accent-quotes {
+  .accent-quotes,
+  .accent-specs,
+  .accent-software,
+  .accent-art {
     --r-accent: var(--primary);
     --r-accent-dim: var(--primary-soft);
     --r-accent-rgb: var(--primary-rgb);
@@ -738,6 +741,8 @@ html[data-folder-transition='true'] [data-crt-stage] {
   pointer-events: none;
 }
 
+/* The outside close button waits until the window has finished morphing. */
+html[data-folder-transition='true'] .folder-close { visibility: hidden; }
 html[data-folder-transition='true'] .r-window {
   will-change: clip-path;
 }

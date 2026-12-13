@@ -127,9 +127,9 @@ function GameCard({ game, onOpen }: { game: LibraryGame; onOpen: (key: string) =
         data-key={game.key}
         onClick={() => onOpen(game.key)}
         aria-label={`Open ${game.title}`}
-        className="r-box r-box-hover group flex w-full flex-col gap-2.5 p-2 text-left outline-none focus:outline-none focus-visible:outline-none max-sm:p-2.5"
+        className="r-box r-box-hover group flex w-full flex-col overflow-hidden text-left outline-none focus:outline-none focus-visible:outline-none"
       >
-        <span className="relative block aspect-[2/3] w-full overflow-hidden border border-r-line bg-r-bg">
+        <span className="relative block aspect-[2/3] w-full overflow-hidden border-b-2 border-edge bg-r-bg">
           <Art
             sources={game.covers}
             alt=""
@@ -141,7 +141,7 @@ function GameCard({ game, onOpen }: { game: LibraryGame; onOpen: (key: string) =
             <span className="r-tag absolute right-1.5 top-1.5 !border-maroon-hi !bg-maroon !px-1.5 !py-1 !text-[7px] !text-ink sm:!text-[8px]">100%</span>
           )}
         </span>
-        <span className="flex min-w-0 flex-1 flex-col justify-between gap-2 px-0.5 pb-0.5">
+        <span className="flex min-w-0 flex-1 flex-col justify-between gap-2 p-2.5">
           <h3 className="line-clamp-2 break-words text-[9px] leading-[1.6] text-r-text sm:text-[10px]">{game.title}</h3>
           <span className="flex flex-col gap-1.5">
             {ach ? <ProgressBar percent={ach.percent} complete={complete} /> : <span className="h-3 w-full border-2 border-dashed border-line" aria-hidden="true" />}
@@ -159,7 +159,7 @@ function GameCard({ game, onOpen }: { game: LibraryGame; onOpen: (key: string) =
 type AchFilter = 'all' | 'unlocked' | 'locked';
 
 function AchievementItem({ item }: { item: Achievement }) {
-  const description = item.description || (item.hidden && !item.unlocked ? 'Hidden achievement.' : '');
+  const { description } = item;
   return (
     <li
       className={[
@@ -175,7 +175,7 @@ function AchievementItem({ item }: { item: Achievement }) {
       />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <h4 className={`break-words font-pixel text-[9px] leading-[1.5] ${item.unlocked ? 'text-r-text' : 'text-r-dim'}`}>
-          {item.hidden && !item.unlocked ? 'Hidden achievement' : item.name}
+          {item.name}
         </h4>
         {description && <p className={`break-words text-[19px] leading-[1.15] ${item.unlocked ? 'text-r-dim' : 'text-r-dim/70'}`}>{description}</p>}
         <p className={`mt-auto pt-1 font-pixel text-[7px] uppercase ${item.unlocked ? 'text-ink' : 'text-r-dim/70'}`}>
@@ -514,12 +514,9 @@ export default function GamesView({ onClose }: { onClose: () => void }) {
     </div>
   );
 
-  const synced = library?.syncedAt ? ` • synced ${formatDate(Date.parse(library.syncedAt) / 1000)}` : '';
-
   return (
     <RetroOverlay
       label="Game library"
-      meta={library ? `${all.length} games${synced}` : undefined}
       onClose={onClose}
       onBack={selected ? back : undefined}
       toolbar={selected ? undefined : toolbar}

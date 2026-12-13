@@ -15,6 +15,9 @@
 - [Games & Live Achievements](https://novoumy.com/#games): Full library of games played by novoumy, featuring live achievement tracking, stats, and Minecraft highlights.
 - [Music Collection](https://novoumy.com/#music): Curated playlists, favorite tracks, and top artists.
 - [Quotes Library](https://novoumy.com/#quotes): A collection of memorable, inspiring, and favorite quotes.
+- [PC Specs](https://novoumy.com/#specs): His full PC hardware, peripherals and gadgets (inside the Interests menu).
+- [Software](https://novoumy.com/#software): Coming soon.
+- [Art](https://novoumy.com/#art): Art commissions of his character, with credits to each artist.
 
 ## PC Specs & Hardware Setup
 

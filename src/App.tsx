@@ -16,12 +16,8 @@ const Main = memo(MainView);
 // Only the Main tab ships with the first load. Every other tab is its own chunk, fetched and mounted the first time
 // it is opened (and then kept, so switching back is instant).
 const LazySocials = lazy(() => import('@/views/SocialsView'));
-const LazySpecs = lazy(() => import('@/views/SpecsView'));
 const Socials = memo(function Socials() {
   return <LazySocials />;
-});
-const Specs = memo(function Specs() {
-  return <LazySpecs />;
 });
 const Interests = lazy(() => import('@/views/InterestsView'));
 
@@ -124,7 +120,6 @@ export default function App() {
       id: 'interests',
       render: (r, open) => <Interests openId={r.tab === 'interests' ? r.interest : null} onOpen={open} />,
     },
-    { id: 'specs', render: () => <Specs /> },
   ];
   const visiblePanels = panels.filter((panel) => enabledTabs.some((tab) => tab.id === panel.id));
 

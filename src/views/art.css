@@ -1,0 +1,25 @@
+/* Art folder. */
+.art-card { transition: border-color 150ms steps(2), box-shadow 150ms steps(2), transform 150ms steps(2); }
+.art-card:hover,
+.art-card:focus-visible { border-color: var(--maroon-hi); box-shadow: 4px 4px 0 0 var(--shadow); transform: translate(-2px, -2px); outline: none; }
+
+/* Artist links: solid light buttons so they stand out clearly on the purple window. */
+.art-link {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 12px 18px;
+  background: var(--folder-body); color: var(--shadow); border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 0 var(--shadow);
+  font-family: 'Press Start 2P', monospace; font-size: 15px; text-transform: uppercase;
+  transition: transform 150ms steps(2), box-shadow 150ms steps(2), background-color 150ms steps(2);
+}
+.art-link:hover, .art-link:focus-visible { background: #fff; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 0 var(--shadow); }
+.art-link:focus-visible { outline: 4px solid var(--primary-hi); outline-offset: 4px; }
+
+/* Empty slot that hints at the next commission (not interactive). */
+.art-slot { border: 4px dashed var(--line); }
+
+/* Modal pop-in, in steps to match the rest of the UI. */
+@keyframes art-pop { from { opacity: 0; transform: translateY(12px) scale(0.97); } to { opacity: 1; transform: none; } }
+.art-modal { animation: art-pop 220ms steps(5) both; }
+@media (prefers-reduced-motion: reduce) {
+  .art-modal { animation: none; }
+}

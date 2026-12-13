@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FileText, Headphones, Search, X, Youtube } from '@/components/PixelUiIcons';
+import FolderBanner from '@/components/FolderBanner';
 import RetroOverlay from '@/components/RetroOverlay';
 import type { TrackItem } from '@/siteData';
 import { tracks } from '@/data/music';
@@ -82,14 +83,11 @@ export default function MusicView({ onClose }: { onClose: () => void }) {
   );
 
   return (
-    <RetroOverlay label="Music library" meta={`${visible.length} / ${tracks.length} records`} onClose={onClose} accent="music" toolbar={toolbar}>
+    <RetroOverlay label="Music library" onClose={onClose} accent="music" toolbar={toolbar}>
       <div ref={bodyRef}>
-        <aside className="pixel-tile mb-10 bg-r-bg">
-          <h3 className="bg-primary px-3 py-2.5 text-[9px] uppercase leading-none text-ink sm:text-[10px]">&gt; record_crate</h3>
-          <p className="px-3 py-3 text-[21px] leading-[1.3] text-r-text sm:px-4 sm:text-[22px]">
-            all the songs I like are here.. enjoy! ^^
-          </p>
-        </aside>
+        <FolderBanner icon="music" title="Record crate" className="mb-10">
+          <p>all the songs I like are here.. enjoy! ^^</p>
+        </FolderBanner>
 
         {visible.length === 0 ? (
           <div className="flex flex-col items-center gap-5 border-2 border-dashed border-line px-5 py-16 text-center">

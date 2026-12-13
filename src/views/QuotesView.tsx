@@ -26,31 +26,92 @@ function PixelDie({ className = '' }: { className?: string }) {
 // How long a rolled quote stays highlighted (keep in sync with the quote-pulse animation in the CSS).
 const SPOTLIGHT_MS = 3000;
 
-// Quote log cards in a responsive grid, plus a big centered dice button that
-// scrolls to and spotlights a random card for 3 seconds.
+// The nearest scrollable ancestor (the folder window's content area).
+function scrollParent(node: HTMLElement | null): HTMLElement | null {
+  for (let el = node?.parentElement ?? null; el; el = el.parentElement) {
+    const { overflowY } = getComputedStyle(el);
+    if ((overflowY === 'auto' || overflowY === 'scroll') && el.scrollHeight > el.clientHeight) return el;
+  }
+  return null;
+}
+
+// True when (most of) the card is already on screen inside its scroller.
+function isOnScreen(card: HTMLElement, scroller: HTMLElement | null): boolean {
+  const rect = card.getBoundingClientRect();
+  const bounds = scroller ? scroller.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
+  const visible = Math.min(rect.bottom, bounds.bottom) - Math.max(rect.top, bounds.top);
+  return visible >= Math.min(rect.height, bounds.bottom - bounds.top) * 0.9;
+}
+
+// Quote cards in a responsive grid, plus a big centered dice button that
+// scrolls to and spotlights a random card for 3 seconds. If the card is off screen, it scrolls there first and only
+// starts the highlight once the scrolling has finished.
 export default function QuotesView({ onClose }: { onClose: () => void }) {
   const [active, setActive] = useState<number | null>(null);
-  const [rolls, setRolls] = useState(0); // bumped on every roll to replay the animations
+  const [rolls, setRolls] = useState(0); // bumped on every click, replays the die animation
+  const [spots, setSpots] = useState(0); // bumped each time a highlight starts, replays the card animation
   const refs = useRef<(HTMLLIElement | null)[]>([]);
+  const lastRef = useRef<number | null>(null);
+  const cancelPending = useRef<(() => void) | null>(null);
 
   // The highlight switches itself off after 3s; rolling again restarts the clock.
   useEffect(() => {
-    if (rolls === 0) return;
+    if (spots === 0) return;
     const timer = window.setTimeout(() => setActive(null), SPOTLIGHT_MS);
     return () => window.clearTimeout(timer);
-  }, [rolls]);
+  }, [spots]);
+
+  // Drop any scroll we are still waiting on when the view goes away.
+  useEffect(() => () => cancelPending.current?.(), []);
 
   const roll = useCallback(() => {
     if (quotes.length === 0) return;
+    cancelPending.current?.();
+    cancelPending.current = null;
+
     let next = Math.floor(Math.random() * quotes.length);
-    if (quotes.length > 1) while (next === active) next = Math.floor(Math.random() * quotes.length);
-    setActive(next);
+    if (quotes.length > 1) while (next === lastRef.current) next = Math.floor(Math.random() * quotes.length);
+    lastRef.current = next;
     setRolls((n) => n + 1);
-    refs.current[next]?.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  }, [active]);
+    setActive(null);
+
+    const card = refs.current[next];
+    const highlight = () => {
+      cancelPending.current = null;
+      setActive(next);
+      setSpots((n) => n + 1);
+    };
+    if (!card) return highlight();
+
+    const scroller = scrollParent(card);
+    if (isOnScreen(card, scroller)) return highlight();
+
+    // Off screen: scroll first, then highlight once the scrolling has settled.
+    const target: EventTarget = scroller ?? window;
+    let settle = 0;
+    const done = () => {
+      cleanup();
+      highlight();
+    };
+    const arm = () => {
+      window.clearTimeout(settle);
+      settle = window.setTimeout(done, 140); // no scroll movement for a moment = finished
+    };
+    const cleanup = () => {
+      window.clearTimeout(settle);
+      target.removeEventListener('scroll', arm);
+      target.removeEventListener('scrollend', done);
+      cancelPending.current = null;
+    };
+    target.addEventListener('scroll', arm, { passive: true });
+    target.addEventListener('scrollend', done, { once: true });
+    cancelPending.current = cleanup;
+    arm(); // covers the case where no scrolling happens at all
+    card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }, []);
 
   return (
-    <RetroOverlay label="Quotes log" meta={`${quotes.length} entries`} onClose={onClose} accent="quotes">
+    <RetroOverlay label="Quotes log" onClose={onClose} accent="quotes">
       <div className="mb-8 flex justify-center pt-2 sm:mb-10">
         <button
           type="button"
@@ -78,21 +139,20 @@ export default function QuotesView({ onClose }: { onClose: () => void }) {
               className="flex"
             >
               <figure
-                key={isActive ? `on-${rolls}` : 'off'}
+                key={isActive ? `on-${spots}` : 'off'}
                 className={[
-                  'quote-card flex w-full flex-col border-2 border-edge bg-r-bg transition-opacity duration-300',
+                  'quote-card r-box flex w-full flex-col transition-opacity duration-300',
                   isActive ? 'quote-pulse' : active !== null ? 'opacity-40' : '',
                 ].join(' ')}
               >
-                <div className="flex items-center justify-between gap-3 bg-primary px-4 py-2 font-pixel text-[8px] uppercase text-ink">
-                  <span>LOG_{String(index + 1).padStart(3, '0')}.TXT</span>
-                  <span aria-hidden="true" className="block h-2 w-2 bg-primary-soft" />
-                </div>
                 <div className="flex flex-1 flex-col gap-4 px-5 pb-5 pt-4">
                   <span aria-hidden="true" className="r-glow font-pixel text-[26px] leading-none text-primary-hi">
                     &ldquo;
                   </span>
                   <blockquote className="-mt-2 flex-1 text-[27px] leading-[1.25] text-r-text">{quote.text}</blockquote>
+                  <span aria-hidden="true" className="r-glow -mb-1 -mt-2 self-end font-pixel text-[26px] leading-none text-primary-hi">
+                    &rdquo;
+                  </span>
                   <figcaption className="mt-2 font-pixel text-[9px] uppercase leading-[1.6] text-ink">
                     -- {quote.author}
                   </figcaption>

@@ -18,16 +18,16 @@
 // ----------------------------------------------------------------------------
 
 // Top-level tabs in the tab bar.
-export type TabId = 'main' | 'socials' | 'interests' | 'specs';
+export type TabId = 'main' | 'socials' | 'interests';
 
-// Sections inside the Interests hub (opened from its 2x2 grid).
-export type InterestId = 'media' | 'games' | 'music' | 'quotes';
+// Sections inside the Interests hub (opened from its staggered rows / 2-column grid).
+export type InterestId = 'media' | 'games' | 'music' | 'quotes' | 'specs' | 'software' | 'art';
 
 // Pixelarticons registry keys available for the top-level tabs.
-export type TabIconName = 'user' | 'comment-text' | 'save' | 'cpu';
+export type TabIconName = 'user' | 'comment-text' | 'save';
 
 // Folder artwork uses the same centralized Pixelarticons registry.
-export type InterestIconName = 'image' | 'gamepad' | 'music' | 'quote';
+export type InterestIconName = 'image' | 'gamepad' | 'music' | 'quote' | 'cpu' | 'code' | 'brush';
 
 // Built-in icons available for social tiles (used when no "image" is given).
 // Includes free Pixelarticons plus original pixel-grid fallbacks for Pro-only marks.
@@ -47,7 +47,7 @@ export type SocialIconName =
   | 'snapchat'
   | 'roblox';
 
-export type MediaCategory = 'Movie' | 'Anime' | 'Show' | 'Cartoon' | 'Animation';
+export type MediaCategory = 'Movie' | 'Anime' | 'Show' | 'Cartoon';
 
 export interface TabConfig {
   id: TabId;
@@ -153,15 +153,18 @@ export const tabs: TabConfig[] = [
   { id: 'main', label: 'Main', icon: 'user', enabled: true },
   { id: 'socials', label: 'Socials', icon: 'comment-text', enabled: true },
   { id: 'interests', label: 'Interests', icon: 'save', enabled: true },
-  { id: 'specs', label: 'Specs', icon: 'cpu', enabled: true },
 ];
 
-// The four cards in the Interests hub. Change the subtitles to whatever you like.
+// The seven folders in the Interests hub, in reading order.
+// Change the subtitles to whatever you like (they show in the middle of the hub on hover).
 export const interests: { id: InterestId; label: string; subtitle: string; icon: InterestIconName }[] = [
   { id: 'media', label: 'Media', subtitle: 'favorite anime & shows', icon: 'image' },
   { id: 'games', label: 'Games', subtitle: "what I'm playing / played", icon: 'gamepad' },
   { id: 'music', label: 'Music', subtitle: 'rotation & tracks', icon: 'music' },
   { id: 'quotes', label: 'Quotes', subtitle: 'saved text snippets', icon: 'quote' },
+  { id: 'specs', label: 'Specs', subtitle: 'my pc & gadgets', icon: 'cpu' },
+  { id: 'software', label: 'Software', subtitle: 'coming soon', icon: 'code' },
+  { id: 'art', label: 'Art', subtitle: 'character commissions', icon: 'brush' },
 ];
 
 // ----------------------------------------------------------------------------
@@ -269,7 +272,7 @@ export const socials: SocialItem[] = [
 ];
 
 // ----------------------------------------------------------------------------
-// SPECS - PC build. Each part has a label, the name/specs, and a store link.
+// SPECS (Interests > Specs) - PC build. Each part has a label, the name/specs, and a store link.
 // Replace the search links with the exact product page when you have it.
 // ----------------------------------------------------------------------------
 
@@ -291,7 +294,7 @@ const amazon = (query: string) => `https://www.amazon.com/s?k=${encodeURICompone
 
 export const specGroups: SpecGroup[] = [
   {
-    title: 'Core Hardware',
+    title: 'PC Components',
     parts: [
       {
         label: 'CPU',
@@ -302,8 +305,8 @@ export const specGroups: SpecGroup[] = [
       },
       {
         label: 'Cooler',
-        name: 'Red Dragon CC-118 Dual-Tower Air Cooler',
-        detail: 'ARGB',
+        name: 'Red Dragon CC-118',
+        detail: 'Dual-Tower Air Cooler, ARGB',
         link: amazon('Red Dragon CC-118 Dual-Tower Air Cooler ARGB'),
         linkLabel: 'AMAZON',
       },
@@ -327,11 +330,6 @@ export const specGroups: SpecGroup[] = [
         link: amazon('Lexar THOR DDR5 32GB 2x16GB 6000MHz'),
         linkLabel: 'AMAZON',
       },
-    ],
-  },
-  {
-    title: 'Storage & Chassis',
-    parts: [
       {
         label: 'SSD 1',
         name: 'Western Digital Black SN770',
@@ -368,7 +366,7 @@ export const specGroups: SpecGroup[] = [
       {
         label: 'Monitor 1',
         name: 'ASUS TUF Gaming VG27AQ3A',
-        detail: '27" 2560 x 1440 (QHD), 180Hz, VRR Supported',
+        detail: '27" QHD 2560x1440, 180Hz, VRR',
         link: amazon('ASUS TUF Gaming VG27AQ3A'),
         linkLabel: 'AMAZON',
       },
@@ -382,7 +380,7 @@ export const specGroups: SpecGroup[] = [
       {
         label: 'Keyboard',
         name: 'EPOMAKER x AULA F75',
-        detail: '75% Gasket-Mounted Mechanical, Wireless',
+        detail: '75% Gasket Mechanical, Wireless',
         link: amazon('EPOMAKER x AULA F75'),
         linkLabel: 'AMAZON',
       },
@@ -396,14 +394,26 @@ export const specGroups: SpecGroup[] = [
       {
         label: 'Mic',
         name: 'Fifine AM8 Dynamic Microphone',
-        detail: 'USB/XLR Dual-Channel Gaming & Streaming Mic',
+        detail: 'USB/XLR Dynamic Mic',
         link: amazon('Fifine AM8 Dynamic Microphone'),
+        linkLabel: 'AMAZON',
+      },
+      {
+        label: 'Controller',
+        name: 'Lenovo S07 Controller',
+        link: amazon('Lenovo S07 controller'),
+        linkLabel: 'AMAZON',
+      },
+      {
+        label: 'Controller 2',
+        name: 'EasySMX D10 Controller',
+        link: amazon('EasySMX D10 controller'),
         linkLabel: 'AMAZON',
       },
     ],
   },
   {
-    title: 'Gadgets & Gear',
+    title: 'Extra',
     parts: [
       {
         label: 'Phone',
@@ -421,18 +431,6 @@ export const specGroups: SpecGroup[] = [
         label: 'Earbuds',
         name: 'Redmi Buds 6 Pro',
         link: amazon('Redmi Buds 6 Pro'),
-        linkLabel: 'AMAZON',
-      },
-      {
-        label: 'Controller',
-        name: 'Lenovo S07 Controller',
-        link: amazon('Lenovo S07 controller'),
-        linkLabel: 'AMAZON',
-      },
-      {
-        label: 'Controller 2',
-        name: 'EasySMX D10 Controller',
-        link: amazon('EasySMX D10 controller'),
         linkLabel: 'AMAZON',
       },
     ],

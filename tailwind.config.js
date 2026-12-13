@@ -2,7 +2,7 @@
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   // Built dynamically as `accent-${id}`, so the scanner can't see them.
-  safelist: ['accent-media', 'accent-games', 'accent-music', 'accent-quotes'],
+  safelist: ['accent-media', 'accent-games', 'accent-music', 'accent-quotes', 'accent-specs', 'accent-software', 'accent-art'],
   theme: {
     extend: {
       colors: {

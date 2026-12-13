@@ -84,6 +84,18 @@ function shortIcon(url) {
   return match ? match[1] : url;
 }
 
+// The schema and player lists leave hidden achievements' descriptions blank. The list the Steam client itself
+// uses (IPlayerService/GetGameAchievements) includes them, so it is only asked when something is missing.
+async function fetchHiddenDescriptions(appid) {
+  try {
+    const { json } = await getJson('IPlayerService/GetGameAchievements/v1/', { appid, language: 'english' });
+    return new Map((json?.response?.achievements ?? []).map((item) => [item.internal_name, item.localized_desc || '']));
+  } catch (error) {
+    console.warn(`  ! descriptions for ${appid}: ${error.message}`);
+    return new Map();
+  }
+}
+
 async function fetchAchievements(appid) {
   const [player, schema] = await Promise.all([
     getJson('ISteamUserStats/GetPlayerAchievements/v1/', { steamid: STEAM_ID, appid, l: 'english' }),
@@ -112,6 +124,11 @@ async function fetchAchievements(appid) {
       iconGray: shortIcon(item.icongray),
     };
   });
+
+  if (list.some((item) => !item.description)) {
+    const descriptions = await fetchHiddenDescriptions(appid);
+    for (const item of list) item.description ||= descriptions.get(item.id) ?? '';
+  }
 
   const unlocked = list.filter((item) => item.unlocked).length;
   const total = list.length;

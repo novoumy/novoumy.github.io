@@ -1,0 +1,25 @@
+/* Interests hub.
+   Landscape stage: two level, offset rows of folders. Portrait stage: the two-column grid, with the seventh folder
+   in the left column. The width media query below is resolved per stage at build time (postcss-fixed-viewport.js).
+   All folders inherit the site-wide --folder-body / --folder-accent colours, so they look identical. */
+
+.hub { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; align-content: start; }
+
+.hub-item .folder-icon { filter: drop-shadow(0 3px 0 rgb(var(--shadow-rgb) / 0.6)); }
+.hub-item .folder-btn:hover .folder-icon,
+.hub-item .folder-btn:focus-visible .folder-icon {
+  filter: drop-shadow(0 0 8px rgb(var(--primary-hi-rgb) / 0.9)) drop-shadow(0 3px 0 rgb(var(--shadow-rgb) / 0.6));
+}
+
+.hub-item .folder-label {
+  color: var(--ink);
+  text-shadow: 2px 2px 0 rgb(var(--shadow-rgb) / 0.7);
+}
+.hub-item .folder-btn:hover .folder-label,
+.hub-item .folder-btn:focus-visible .folder-label { background: var(--primary); }
+.hub-item .folder-btn:focus-visible { outline-color: var(--primary-hi); }
+
+@media (min-width: 860px) {
+  .hub { display: block; position: relative; width: 720px; height: 340px; margin-inline: auto; }
+  .hub-item { position: absolute; left: var(--x); top: var(--y); width: 130px; translate: -50% -50%; }
+}

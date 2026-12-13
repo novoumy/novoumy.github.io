@@ -10,8 +10,9 @@ const enabledTabs = tabs.filter((tab) => tab.enabled);
 const interestsEnabled = enabledTabs.some((tab) => tab.id === 'interests');
 
 // Supported hashes:
-//   #main  #socials  #interests  #specs      -> top-level tabs
+//   #main  #socials  #interests               -> top-level tabs
 //   #media #games #music #quotes              -> Interests tab with that folder open
+//   #specs #software #art                     -> (also Interests folders)
 //   #interests/games                          -> same as #games (also accepted)
 // Anything unknown or empty falls back to the first tab.
 export function parseHash(hash: string = window.location.hash): Route {

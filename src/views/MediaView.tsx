@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, Search, SlidersHorizontal, X } from '@/components/PixelUiIcons';
 import RetroSelect from '@/components/RetroSelect';
+import FolderBanner from '@/components/FolderBanner';
 import RetroOverlay from '@/components/RetroOverlay';
 import type { MediaItem } from '@/siteData';
 import { media, mediaFilters } from '@/data/media';
@@ -198,20 +199,13 @@ export default function MediaView({ onClose }: MediaViewerProps) {
   );
 
   return (
-    <RetroOverlay label="Media library" meta={`${visible.length} / ${media.length} titles`} onClose={onClose} toolbar={toolbar} accent="media">
+    <RetroOverlay label="Media library" onClose={onClose} toolbar={toolbar} accent="media">
       <div ref={bodyRef} className="w-full">
         {/* Intro card, same style as the boxes on the main page */}
-        <aside className="pixel-tile mb-8 bg-r-bg lg:mb-10">
-          <h3 className="bg-primary px-3 py-2.5 text-[9px] uppercase leading-none text-ink sm:text-[10px]">&gt; media_archive</h3>
-          <div className="flex min-w-0 flex-col gap-1 px-3 py-3 sm:px-4">
-            <p className="text-[21px] leading-[1.3] text-r-text sm:text-[22px]">
-              Everything I&apos;ve watched, read, and binged—all in one place.
-            </p>
-            <p className="text-[18px] leading-[1.3] text-r-dim sm:text-[19px]">
-              Note: This is a personal catalog and retrospective log, not a streaming site.
-            </p>
-          </div>
-        </aside>
+        <FolderBanner icon="media" title="Media archive" className="mb-8 lg:mb-10">
+          <p>Everything I&apos;ve watched, read, and binged—all in one place.</p>
+          <p className="text-[18px] opacity-80 sm:text-[19px]">Note: This is a personal catalog and retrospective log, not a streaming site.</p>
+        </FolderBanner>
 
             {visible.length === 0 ? (
               <div className="flex flex-col items-center gap-5 border-2 border-dashed border-line px-5 py-16 text-center">
@@ -250,7 +244,7 @@ function MediaCard({ item }: { item: MediaItem }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${item.title} (${item.year}), opens in a new tab`}
-      className="group r-box r-box-hover flex h-full w-full flex-col gap-3 p-2.5 text-left outline-none sm:p-3 lg:gap-4 lg:p-4"
+      className="group r-box r-box-hover flex h-full w-full flex-col overflow-hidden text-left outline-none"
     >
       <div className="relative">
         <img
@@ -258,14 +252,16 @@ function MediaCard({ item }: { item: MediaItem }) {
           alt={`${item.title} poster`}
           loading="lazy"
           decoding="async"
-          className="aspect-[2/3] w-full border-2 border-edge bg-r-panel object-cover"
+          className="aspect-[2/3] w-full border-b-2 border-edge bg-r-panel object-cover"
         />
       </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="r-tag">{item.category}</span>
-        <span className="r-tag">{item.year}</span>
+      <div className="flex flex-col gap-3 p-2.5 sm:p-3 lg:gap-4 lg:p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="r-tag">{item.category}</span>
+          <span className="r-tag">{item.year}</span>
+        </div>
+        <h3 className="text-[9px] leading-[1.6] text-r-text sm:text-[10px] lg:text-[13px]">{item.title}</h3>
       </div>
-      <h3 className="text-[9px] leading-[1.6] text-r-text sm:text-[10px] lg:text-[13px]">{item.title}</h3>
     </a>
   );
 }
