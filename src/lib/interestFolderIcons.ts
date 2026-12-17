@@ -94,25 +94,6 @@ export const INTEREST_FOLDER_ICONS: Record<InterestId, string[]> = {
     '................',
     '................',
   ],
-  // App window: dark title bar with buttons and a `>_` prompt.
-  software: [
-    '................',
-    '................',
-    '.##############.',
-    '.#oooooooooooo#.',
-    '.#o#o#oooooooo#.',
-    '.##############.',
-    '.##############.',
-    '.##o###########.',
-    '.###o##########.',
-    '.####o#########.',
-    '.###o##########.',
-    '.##o####oooo###.',
-    '.##############.',
-    '.##############.',
-    '................',
-    '................',
-  ],
   // Framed painting: sun and mountains on a dark canvas.
   art: [
     '................',

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FileText, Headphones, Search, X, Youtube } from '@/components/PixelUiIcons';
+import SmoothIcon from '@/components/SmoothIcon';
 import FolderBanner from '@/components/FolderBanner';
 import RetroOverlay from '@/components/RetroOverlay';
 import type { TrackItem } from '@/siteData';
@@ -147,7 +148,9 @@ function VinylCard({ track }: { track: TrackItem }) {
             className="r-link min-w-0 !px-2 !text-[7px]"
           >
             <Icon size={13} strokeWidth={2.5} aria-hidden="true" className="shrink-0 portrait:hidden" />
-            <span className="truncate">{label}</span>
+            <span className="truncate phone:hidden">{label}</span>
+            {/* Phones: brand icon instead of text that would be cut off */}
+            <SmoothIcon name={label.toLowerCase()} size={18} className="hidden shrink-0 text-ink phone:block" />
           </a>
         ))}
       </div>

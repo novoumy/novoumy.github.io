@@ -4,7 +4,7 @@ import plugin from 'tailwindcss/plugin';
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   // Built dynamically as `accent-${id}`, so the scanner can't see them.
-  safelist: ['accent-media', 'accent-games', 'accent-music', 'accent-quotes', 'accent-specs', 'accent-software', 'accent-art'],
+  safelist: ['accent-media', 'accent-games', 'accent-music', 'accent-quotes', 'accent-specs', 'accent-art'],
   theme: {
     extend: {
       colors: {

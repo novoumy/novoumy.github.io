@@ -19,7 +19,6 @@ export const loadMedia = keep('media', () => import('@/views/MediaView'));
 export const loadMusic = keep('music', () => import('@/views/MusicView'));
 export const loadQuotes = keep('quotes', () => import('@/views/QuotesView'));
 export const loadSpecs = keep('specs', () => import('@/views/SpecsView'));
-export const loadSoftware = keep('software', () => import('@/views/SoftwareView'));
 export const loadArt = keep('art', () => import('@/views/ArtView'));
 
 const LOADERS: Record<InterestId, () => Promise<unknown>> = {
@@ -28,7 +27,6 @@ const LOADERS: Record<InterestId, () => Promise<unknown>> = {
   music: loadMusic,
   quotes: loadQuotes,
   specs: loadSpecs,
-  software: loadSoftware,
   art: loadArt,
 };
 

@@ -179,6 +179,15 @@ function ArtModal({ commission, number, onClose }: { commission: Commission; num
 
 // Art folder: character commissions as framed prints (GIFs loop on their own). Click one for the artist's info.
 export default function ArtView({ onClose }: { onClose: () => void }) {
+  const { phone } = useStage();
+  // Phones: two per row. Each pair splits the row by the pieces' shapes, so both are the same height with no cropping
+  // or gaps. "More Soon" counts as a portrait-shaped piece.
+  const ratios = [...commissions.map((c) => c.width / c.height), 2 / 3];
+  const phoneWidth = (i: number) => {
+    const partner = ratios[i % 2 === 0 ? i + 1 : i - 1];
+    const share = partner === undefined ? 0.5 : ratios[i]! / (ratios[i]! + partner);
+    return `calc((100% - 12px) * ${share} - 0.5px)`;
+  };
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const current = openIndex === null ? null : commissions[openIndex];
   const closeModal = useCallback(() => setOpenIndex(null), []);
@@ -193,12 +202,12 @@ export default function ArtView({ onClose }: { onClose: () => void }) {
 
         {/* Gallery */}
         {/* Every piece shares one height and keeps its own width, so mixed shapes line up without cropping. */}
-        <ul className="flex w-full flex-wrap items-stretch justify-center landscape:gap-8 landscape:[--art-h:440px] portrait:gap-5 portrait:[--art-h:250px] phone:[--art-h:300px]">
+        <ul className="flex w-full flex-wrap items-stretch justify-center landscape:gap-8 landscape:[--art-h:440px] portrait:gap-5 portrait:[--art-h:250px] phone:gap-3">
           {commissions.map((commission, index) => (
             <li
               key={commission.image}
               className="flex"
-              style={{ width: `calc(var(--art-h) * ${commission.width / commission.height} + 4px)` }}
+              style={{ width: phone ? phoneWidth(index) : `calc(var(--art-h) * ${commission.width / commission.height} + 4px)` }}
             >
               <button
                 type="button"
@@ -216,7 +225,10 @@ export default function ArtView({ onClose }: { onClose: () => void }) {
           ))}
 
           {/* Placeholder for the next one */}
-          <li aria-hidden="true" className="art-slot flex w-[calc(var(--art-h)*2/3)] items-center justify-center p-4 text-center opacity-70">
+          <li
+            aria-hidden="true"
+            style={phone ? { width: phoneWidth(commissions.length), aspectRatio: commissions.length % 2 === 0 ? '2 / 3' : undefined } : undefined}
+            className="art-slot flex w-[calc(var(--art-h)*2/3)] items-center justify-center p-4 text-center opacity-70">
             <span className="text-[22px] leading-none">More Soon?</span>
           </li>
         </ul>

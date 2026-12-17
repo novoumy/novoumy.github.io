@@ -113,7 +113,6 @@
   .accent-games,
   .accent-quotes,
   .accent-specs,
-  .accent-software,
   .accent-art {
     --r-accent: var(--primary);
     --r-accent-dim: var(--primary-soft);

@@ -7,7 +7,6 @@ import {
   loadMedia,
   loadMusic,
   loadQuotes,
-  loadSoftware,
   loadSpecs,
   loadedInterestView,
   type FolderView,
@@ -22,23 +21,21 @@ const FOLDERS: Record<InterestId, { View: FolderView; load: () => Promise<unknow
   games: { View: lazy(loadGames), load: loadGames },
   quotes: { View: lazy(loadQuotes), load: loadQuotes },
   specs: { View: lazy(loadSpecs), load: loadSpecs },
-  software: { View: lazy(loadSoftware), load: loadSoftware },
   art: { View: lazy(loadArt), load: loadArt },
 };
 
 // Wide-stage positions (px inside the 720 x 340 .hub box; keep in sync with interests.css).
-// Two level rows, offset from each other: four folders sit on one line, three sit between them underneath.
+// Two level rows of three.
 const SPOTS: Record<InterestId, [x: number, y: number]> = {
-  media: [90, 75],
-  games: [270, 75],
-  music: [450, 75],
-  quotes: [630, 75],
-  specs: [180, 250],
-  software: [360, 250],
+  media: [180, 75],
+  games: [360, 75],
+  music: [540, 75],
+  quotes: [180, 250],
+  specs: [360, 250],
   art: [540, 250],
 };
 
-// Interests is a tiny "desktop". On wide screens the seven folders sit in two staggered rows; on narrow
+// Interests is a tiny "desktop". On wide screens the six folders sit in two rows of three; on narrow
 // screens they fall back to the two-column grid. Opening one morphs the main window into the full-size folder
 // window; its close button morphs it back.
 // Which folder is open lives in the URL hash (see App.tsx), so it survives reloads and can be shared.

@@ -26,7 +26,6 @@ import {
   CircuitBoard,
   Github,
   Brush,
-  Code,
 } from 'pixelarticons/react';
 import { CUSTOM_PIXEL_ICONS } from '@/lib/customPixelIcons';
 import { pathData } from '@/lib/pixelPaths';
@@ -57,8 +56,6 @@ const PIXELARTICONS: Record<string, SvgIcon> = {
   music: Music,
   quote: QuoteTextInline,
   quotes: QuoteTextInline,
-  software: Code,
-  code: Code,
   art: Brush,
   brush: Brush,
 

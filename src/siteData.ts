@@ -21,13 +21,13 @@
 export type TabId = 'main' | 'socials' | 'interests';
 
 // Sections inside the Interests hub (opened from its staggered rows / 2-column grid).
-export type InterestId = 'media' | 'games' | 'music' | 'quotes' | 'specs' | 'software' | 'art';
+export type InterestId = 'media' | 'games' | 'music' | 'quotes' | 'specs' | 'art';
 
 // Pixelarticons registry keys available for the top-level tabs.
 export type TabIconName = 'user' | 'comment-text' | 'save';
 
 // Folder artwork uses the same centralized Pixelarticons registry.
-export type InterestIconName = 'image' | 'gamepad' | 'music' | 'quote' | 'cpu' | 'code' | 'brush';
+export type InterestIconName = 'image' | 'gamepad' | 'music' | 'quote' | 'cpu' | 'brush';
 
 // Built-in icons available for social tiles (used when no "image" is given).
 // Includes free Pixelarticons plus original pixel-grid fallbacks for Pro-only marks.
@@ -161,7 +161,6 @@ export const interests: { id: InterestId; label: string; subtitle: string; icon:
   { id: 'music', label: 'Music', subtitle: 'rotation & tracks', icon: 'music' },
   { id: 'quotes', label: 'Quotes', subtitle: 'saved text snippets', icon: 'quote' },
   { id: 'specs', label: 'Specs', subtitle: 'my pc & gadgets', icon: 'cpu' },
-  { id: 'software', label: 'Software', subtitle: 'coming soon', icon: 'code' },
   { id: 'art', label: 'Art', subtitle: 'character commissions', icon: 'brush' },
 ];
 

@@ -1,6 +1,5 @@
 /* Interests hub.
-   Landscape stage: two level, offset rows of folders. Portrait stage: the two-column grid, with the seventh folder
-   in the left column. The width media query below is resolved per stage at build time (postcss-fixed-viewport.js).
+   Landscape stage: two rows of three folders. Portrait stage: a two-column grid. The width media query below is resolved per stage at build time (postcss-fixed-viewport.js).
    All folders inherit the site-wide --folder-body / --folder-accent colours, so they look identical. */
 
 .hub { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; align-content: start; }
