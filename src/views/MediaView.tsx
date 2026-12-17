@@ -210,7 +210,7 @@ export default function MediaView({ onClose }: MediaViewerProps) {
                 </button>
               </div>
             ) : (
-          <ul className="grid pb-2 landscape:grid-cols-[repeat(4,minmax(0,1fr))] landscape:gap-8 portrait:grid-cols-[repeat(4,minmax(0,1fr))] portrait:gap-x-5 portrait:gap-y-4">
+          <ul className="grid pb-2 landscape:grid-cols-[repeat(4,minmax(0,1fr))] landscape:gap-8 portrait:grid-cols-[repeat(4,minmax(0,1fr))] phone:grid-cols-[repeat(2,minmax(0,1fr))] portrait:gap-x-5 portrait:gap-y-4">
             {visible.map((item) => (
               <li key={`${item.category}-${item.title}-${item.year}`}>
                 <MediaCard item={item} />

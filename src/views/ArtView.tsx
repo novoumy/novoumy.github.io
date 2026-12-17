@@ -6,6 +6,7 @@ import RetroOverlay from '@/components/RetroOverlay';
 import SmoothIcon from '@/components/SmoothIcon';
 import { ArrowUpRight, X } from '@/components/PixelUiIcons';
 import { hasSmoothIcon } from '@/lib/smoothIcons';
+import { useStage } from '@/lib/useStageScale';
 import { artIntro, commissions, type ArtistLink, type Commission } from '@/data/art';
 import './art.css';
 
@@ -29,6 +30,7 @@ function ArtModal({ commission, number, onClose }: { commission: Commission; num
   const overlayRef = useRef<HTMLDivElement>(null);
   const fitRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
+  const { phone } = useStage(); // phones: full width, stacked and scrollable instead of shrunk to fit
   const fit = Math.min(PIECE_MAX.width / commission.width, PIECE_MAX.height / commission.height);
   const piece = { width: Math.round(commission.width * fit), height: Math.round(commission.height * fit) };
   const { artist } = commission;
@@ -95,13 +97,13 @@ function ArtModal({ commission, number, onClose }: { commission: Commission; num
   return createPortal(
     <div
       ref={overlayRef}
-      className="retro-theme accent-art fixed inset-0 z-[120] flex items-center justify-center overflow-hidden p-3 pb-5 pr-5 sm:p-6 sm:pb-8 sm:pr-8"
+      className="retro-theme accent-art fixed inset-0 z-[120] flex items-center justify-center overflow-hidden p-3 pb-5 pr-5 sm:p-6 sm:pb-8 sm:pr-8 phone:items-start phone:overflow-y-auto"
       style={{ background: 'rgb(20 10 46 / 0.82)' }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div ref={fitRef} className="w-max shrink-0" style={{ transform: `scale(${scale})`, transformOrigin: 'center center' }}>
+      <div ref={fitRef} className={phone ? 'my-auto w-full shrink-0' : 'w-max shrink-0'} style={phone ? undefined : { transform: `scale(${scale})`, transformOrigin: 'center center' }}>
       <div
         ref={ref}
         role="dialog"
@@ -119,21 +121,21 @@ function ArtModal({ commission, number, onClose }: { commission: Commission; num
           </button>
         </header>
 
-        <div className="flex flex-row items-stretch gap-5 p-6">
+        <div className="flex flex-row items-stretch gap-5 p-6 phone:flex-col phone:gap-4 phone:p-4">
           {/* The piece: the frame hugs the image exactly */}
-          <div className="shrink-0 self-start border-2 border-edge">
+          <div className="shrink-0 self-start border-2 border-edge phone:self-stretch">
             <img
               src={commission.image}
               alt={commission.title ? `${commission.title} by ${artist.name}` : label}
               width={piece.width}
               height={piece.height}
               className="block max-w-none"
-              style={piece}
+              style={phone ? { width: '100%', height: 'auto' } : piece}
             />
           </div>
 
           {/* The artist */}
-          <aside className="flex shrink-0 flex-col gap-4 w-[360px]">
+          <aside className="flex shrink-0 flex-col gap-4 w-[360px] phone:w-full">
             {/* Commission number: the first thing to read */}
             <p className="flex flex-col items-center gap-3 border-4 border-edge bg-primary px-4 py-4 text-center font-pixel uppercase leading-none text-ink">
               <span className="text-[10px]">Commission</span>
@@ -141,7 +143,7 @@ function ArtModal({ commission, number, onClose }: { commission: Commission; num
             </p>
 
             <div className="flex flex-col items-center gap-4 py-1 text-center">
-              <img src={artist.avatar} alt={`${artist.name} profile picture`} className="shrink-0 object-cover h-56 w-56" />
+              <img src={artist.avatar} alt={`${artist.name} profile picture`} className="shrink-0 object-cover h-56 w-56 phone:h-40 phone:w-40" />
               <div className="flex min-w-0 max-w-full flex-col gap-3">
                 <span className="font-pixel text-[10px] uppercase leading-none text-ink-dim">Artist</span>
                 <span className="break-words leading-none text-[38px]">{artist.name}</span>
@@ -191,7 +193,7 @@ export default function ArtView({ onClose }: { onClose: () => void }) {
 
         {/* Gallery */}
         {/* Every piece shares one height and keeps its own width, so mixed shapes line up without cropping. */}
-        <ul className="flex w-full flex-wrap items-stretch justify-center landscape:gap-8 landscape:[--art-h:440px] portrait:gap-5 portrait:[--art-h:250px]">
+        <ul className="flex w-full flex-wrap items-stretch justify-center landscape:gap-8 landscape:[--art-h:440px] portrait:gap-5 portrait:[--art-h:250px] phone:[--art-h:300px]">
           {commissions.map((commission, index) => (
             <li
               key={commission.image}

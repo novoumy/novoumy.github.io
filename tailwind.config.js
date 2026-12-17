@@ -51,6 +51,8 @@ export default {
     plugin(({ addVariant }) => {
       addVariant('landscape', "html[data-stage='landscape'] &");
       addVariant('portrait', "html[data-stage='portrait'] &");
+      // Phones only (on top of portrait). The extra attribute makes these win over portrait: rules.
+      addVariant('phone', 'html[data-stage][data-phone] &');
     }),
   ],
 };

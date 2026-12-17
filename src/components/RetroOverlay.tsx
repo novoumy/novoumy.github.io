@@ -29,7 +29,9 @@ interface RetroOverlayProps {
 // The overlay is still rendered through a portal into <body>: the main stage is hidden while a folder is open.
 export default function RetroOverlay({ label, onClose, children, toolbar, accent, onBack }: RetroOverlayProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
-  const { mode, folderScale } = useStage();
+  const { mode, folderScale, phone } = useStage();
+  // Phone windows fill the screen's height (in unscaled px: minus outer gaps, top margin and shadow room).
+  const phoneHeight = phone ? (window.innerHeight - 24) / folderScale - 12 : undefined;
   const portrait = mode === 'portrait';
 
   useEffect(() => {
@@ -85,12 +87,13 @@ export default function RetroOverlay({ label, onClose, children, toolbar, accent
       ].join(' ')}
     >
       {/* Same footprint as the stage in App.tsx (window + room for its drop shadow), scaled uniformly to fit. */}
-      <div className={['shrink-0 pb-2 pr-2', portrait ? 'w-[712px]' : 'w-[1608px]'].join(' ')} style={{ zoom: folderScale }}>
+      <div className={['shrink-0 pb-2 pr-2', phone ? 'w-[428px]' : portrait ? 'w-[712px]' : 'w-[1608px]'].join(' ')} style={{ zoom: folderScale }}>
         <div
           className={[
             'r-window pixel-frame animate-overlay-in relative mt-1 flex min-h-0 flex-col bg-[var(--r-bg,var(--surface))]',
-            portrait ? 'aspect-[7/10]' : 'aspect-[40/31]',
+            phone ? '' : portrait ? 'aspect-[7/10]' : 'aspect-[40/31]',
           ].join(' ')}
+          style={{ height: phoneHeight }}
         >
           <header className="r-titlebar flex shrink-0 items-center justify-between gap-3 landscape:px-5 landscape:py-3 portrait:px-3 portrait:py-2.5">
             <div onClick={onClose} className="flex min-w-0 cursor-pointer items-center gap-3">

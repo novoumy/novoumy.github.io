@@ -541,7 +541,7 @@ export default function GamesView({ onClose }: { onClose: () => void }) {
                 </button>
               </div>
             ) : (
-              <ul className="grid w-full pb-2 landscape:grid-cols-[repeat(7,minmax(0,1fr))] landscape:gap-6 portrait:grid-cols-[repeat(4,minmax(0,1fr))] portrait:gap-x-3 portrait:gap-y-4">
+              <ul className="grid w-full pb-2 landscape:grid-cols-[repeat(7,minmax(0,1fr))] landscape:gap-6 portrait:grid-cols-[repeat(4,minmax(0,1fr))] phone:grid-cols-[repeat(2,minmax(0,1fr))] portrait:gap-x-3 portrait:gap-y-4">
                 {visible.slice(0, limit).map((game) => (
                   <GameCard key={game.key} game={game} onOpen={open} />
                 ))}

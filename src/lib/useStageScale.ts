@@ -34,6 +34,18 @@ export const FOLDER_STAGES: Record<StageMode, StageSpec> = {
 };
 const FOLDER_MARGIN = 16; // px per side
 
+// Phones held upright get a narrower folder canvas, so everything inside a folder is drawn about 1.7x bigger. A touch
+// pointer AND a narrow viewport are both required, so vertical PC monitors and narrow desktop windows never match.
+// The main window (Main / Socials / Interests) does not use this.
+export const PHONE_FOLDER_WIDTH = 428;
+const PHONE_QUERY = '(hover: none) and (pointer: coarse)';
+const PHONE_MAX_WIDTH = 600;
+const PHONE_MARGIN = 8; // px per side
+
+export function computePhone(): boolean {
+  return typeof window !== 'undefined' && window.innerWidth < PHONE_MAX_WIDTH && window.matchMedia(PHONE_QUERY).matches;
+}
+
 const MIN_SCALE = 0.1;
 const MAX_SCALE: Record<StageMode, number> = { landscape: 1.75, portrait: 3 };
 // Phones keep a tight, fixed margin. On larger screens (e.g. a vertical PC monitor) the margin grows with the
@@ -64,6 +76,7 @@ export function computeScale(mode: StageMode): number {
 
 export function computeFolderScale(mode: StageMode): number {
   if (typeof window === 'undefined') return 1;
+  if (computePhone()) return (window.innerWidth - 2 * PHONE_MARGIN) / PHONE_FOLDER_WIDTH;
   const stage = FOLDER_STAGES[mode];
   const { innerWidth, innerHeight } = window;
   return Math.max(MIN_SCALE, Math.min((innerWidth - 2 * FOLDER_MARGIN) / stage.width, (innerHeight - 2 * FOLDER_MARGIN) / stage.height));
@@ -71,16 +84,17 @@ export function computeFolderScale(mode: StageMode): number {
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-export function useStage(): { mode: StageMode; scale: number; folderScale: number } {
+export function useStage(): { mode: StageMode; scale: number; folderScale: number; phone: boolean } {
   const [state, setState] = useState(() => {
     const mode = computeMode();
-    return { mode, scale: computeScale(mode), folderScale: computeFolderScale(mode) };
+    return { mode, scale: computeScale(mode), folderScale: computeFolderScale(mode), phone: computePhone() };
   });
 
   // Publish the active stage on <html> before paint so the scoped CSS applies on the very first frame.
   useIsomorphicLayoutEffect(() => {
     document.documentElement.dataset.stage = state.mode;
-  }, [state.mode]);
+    document.documentElement.toggleAttribute('data-phone', state.phone);
+  }, [state.mode, state.phone]);
 
   useEffect(() => {
     // Resize fires many times per frame while dragging; the stage uses CSS zoom (a full relayout), so coalesce to one
@@ -91,8 +105,11 @@ export function useStage(): { mode: StageMode; scale: number; folderScale: numbe
       const mode = computeMode();
       const scale = computeScale(mode);
       const folderScale = computeFolderScale(mode);
+      const phone = computePhone();
       setState((prev) =>
-        prev.mode === mode && prev.scale === scale && prev.folderScale === folderScale ? prev : { mode, scale, folderScale },
+        prev.mode === mode && prev.scale === scale && prev.folderScale === folderScale && prev.phone === phone && !phone
+          ? prev
+          : { mode, scale, folderScale, phone },
       );
     };
     const onResize = () => {

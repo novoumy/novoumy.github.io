@@ -127,7 +127,7 @@ export default function QuotesView({ onClose }: { onClose: () => void }) {
         </button>
       </div>
 
-      <ul className="grid w-full items-stretch gap-5 pb-4 landscape:gap-8 landscape:grid-cols-[repeat(4,minmax(0,1fr))] portrait:grid-cols-[repeat(2,minmax(0,1fr))]">
+      <ul className="grid w-full items-stretch gap-5 pb-4 landscape:gap-8 landscape:grid-cols-[repeat(4,minmax(0,1fr))] portrait:grid-cols-[repeat(2,minmax(0,1fr))] phone:grid-cols-[minmax(0,1fr)]">
         {quotes.map((quote, index) => {
           const isActive = index === active;
           return (
