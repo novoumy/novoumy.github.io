@@ -122,8 +122,10 @@ export default function SoundToggle({ className = '', variant = 'default' }: Sou
         title={silent ? 'Sound off' : `Volume ${shown}`}
         onClick={onButtonClick}
         className={[
-          'title-btn flex shrink-0 items-center justify-center gap-2 px-2 py-2 min-[860px]:px-3',
-          variant === 'folder' ? 'folder-sound-toggle' : 'main-sound-toggle',
+          'flex shrink-0 items-center justify-center gap-2 px-2 py-2 min-[860px]:px-3',
+          variant === 'folder'
+            ? 'title-btn folder-sound-toggle' // frameless inside folder title bars
+            : 'pixel-tile pixel-tile-interactive main-sound-toggle bg-surface-2 text-ink hover:border-maroon-hi hover:bg-primary-soft hover:text-ink',
         ].join(' ')}
       >
         <PixelSpeaker level={level} size={24} />

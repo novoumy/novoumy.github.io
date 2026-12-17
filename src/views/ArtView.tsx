@@ -30,7 +30,6 @@ function ArtModal({ commission, number, onClose }: { commission: Commission; num
   const overlayRef = useRef<HTMLDivElement>(null);
   const fitRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
-  const { phone } = useStage(); // phones: full width, stacked and scrollable instead of shrunk to fit
   const fit = Math.min(PIECE_MAX.width / commission.width, PIECE_MAX.height / commission.height);
   const piece = { width: Math.round(commission.width * fit), height: Math.round(commission.height * fit) };
   const { artist } = commission;
@@ -97,13 +96,13 @@ function ArtModal({ commission, number, onClose }: { commission: Commission; num
   return createPortal(
     <div
       ref={overlayRef}
-      className="retro-theme accent-art fixed inset-0 z-[120] flex items-center justify-center overflow-hidden p-3 pb-5 pr-5 sm:p-6 sm:pb-8 sm:pr-8 phone:items-start phone:overflow-y-auto"
+      className="retro-theme accent-art fixed inset-0 z-[120] flex items-center justify-center overflow-hidden p-3 pb-5 pr-5 sm:p-6 sm:pb-8 sm:pr-8"
       style={{ background: 'rgb(20 10 46 / 0.82)' }}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div ref={fitRef} className={phone ? 'my-auto w-full shrink-0' : 'w-max shrink-0'} style={phone ? undefined : { transform: `scale(${scale})`, transformOrigin: 'center center' }}>
+      <div ref={fitRef} className="w-max shrink-0" style={{ transform: `scale(${scale})`, transformOrigin: 'center center' }}>
       <div
         ref={ref}
         role="dialog"
@@ -121,21 +120,21 @@ function ArtModal({ commission, number, onClose }: { commission: Commission; num
           </button>
         </header>
 
-        <div className="flex flex-row items-stretch gap-5 p-6 phone:flex-col phone:gap-4 phone:p-4">
+        <div className="flex flex-row items-stretch gap-5 p-6">
           {/* The piece: the frame hugs the image exactly */}
-          <div className="shrink-0 self-start border-2 border-edge phone:self-stretch">
+          <div className="shrink-0 self-start border-2 border-edge">
             <img
               src={commission.image}
               alt={commission.title ? `${commission.title} by ${artist.name}` : label}
               width={piece.width}
               height={piece.height}
               className="block max-w-none"
-              style={phone ? { width: '100%', height: 'auto' } : piece}
+              style={piece}
             />
           </div>
 
           {/* The artist */}
-          <aside className="flex shrink-0 flex-col gap-4 w-[360px] phone:w-full">
+          <aside className="flex shrink-0 flex-col gap-4 w-[360px]">
             {/* Commission number: the first thing to read */}
             <p className="flex flex-col items-center gap-3 border-4 border-edge bg-primary px-4 py-4 text-center font-pixel uppercase leading-none text-ink">
               <span className="text-[10px]">Commission</span>
@@ -143,7 +142,7 @@ function ArtModal({ commission, number, onClose }: { commission: Commission; num
             </p>
 
             <div className="flex flex-col items-center gap-4 py-1 text-center">
-              <img src={artist.avatar} alt={`${artist.name} profile picture`} className="shrink-0 object-cover h-56 w-56 phone:h-40 phone:w-40" />
+              <img src={artist.avatar} alt={`${artist.name} profile picture`} className="shrink-0 object-cover h-56 w-56" />
               <div className="flex min-w-0 max-w-full flex-col gap-3">
                 <span className="font-pixel text-[10px] uppercase leading-none text-ink-dim">Artist</span>
                 <span className="break-words leading-none text-[38px]">{artist.name}</span>
