@@ -2,15 +2,16 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { audio } from '@/siteData';
 import { playSfx, setSfxLevel, setSfxMuted, sfxForElement, unlockSfxAudio } from '@/audio/sfx';
 
-// Slider scale: 100 is the new baseline, which is HALF of the old physical output.
-// 200 equals the old (pre-slider) output. 0 is silent.
+// Slider scale 0..200. Real output = slider * 0.003, so 50 (the default) is 15%, 100 is 30% and 200 is 60%.
 export const VOLUME_MIN = 0;
 export const VOLUME_MAX = 200;
-export const VOLUME_DEFAULT = 100;
-const VOLUME_KEY = 'novoumy:volume';
+export const VOLUME_DEFAULT = 50;
+const VOLUME_KEY = 'novoumy:volume:v2' // new scale, so levels saved on the old one are ignored;
 
-// UI percent -> multiplier on the original output (100% -> 0.5, 200% -> 1.0).
-const toGain = (percent: number) => Math.min(VOLUME_MAX, Math.max(VOLUME_MIN, percent)) / VOLUME_MAX;
+const GAIN_PER_STEP = 0.003;
+
+// Slider value -> real volume for both the music and the UI sounds.
+const toGain = (value: number) => Math.min(1, Math.min(VOLUME_MAX, Math.max(VOLUME_MIN, value)) * GAIN_PER_STEP);
 
 function loadVolume(): number {
   try {
@@ -26,7 +27,7 @@ function loadVolume(): number {
 interface AudioContextValue {
   muted: boolean;
   toggleMuted: () => void;
-  // 0..200 (see above). Setting it above 0 also unmutes.
+  // Slider value, 0..200 (see above). Setting it above 0 also unmutes.
   volume: number;
   setVolume: (percent: number) => void;
   // The music library pauses the looping background track while its own player is open.
@@ -60,7 +61,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     volumeRef.current = volume;
     setSfxLevel(toGain(volume));
-    if (bgmRef.current) bgmRef.current.volume = audio.bgmVolume * toGain(volume);
+    if (bgmRef.current) bgmRef.current.volume = toGain(volume);
     try {
       window.localStorage.setItem(VOLUME_KEY, String(volume));
     } catch {
@@ -72,7 +73,7 @@ export function AudioProvider({ children }: { children: ReactNode }) {
     const bgm = new Audio(audio.bgmSrc);
     bgm.loop = true;
     bgm.preload = 'none'; // nothing is downloaded until the visitor interacts and the music actually starts
-    bgm.volume = audio.bgmVolume * toGain(volumeRef.current);
+    bgm.volume = toGain(volumeRef.current);
     bgm.muted = mutedRef.current;
     bgmRef.current = bgm;
 

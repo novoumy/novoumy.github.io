@@ -1,5 +1,6 @@
+import FilterHandle from '@/components/FilterHandle';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, Search, SlidersHorizontal, X } from '@/components/PixelUiIcons';
+import { Search, X } from '@/components/PixelUiIcons';
 import RetroSelect from '@/components/RetroSelect';
 import FolderBanner from '@/components/FolderBanner';
 import RetroOverlay from '@/components/RetroOverlay';
@@ -45,7 +46,7 @@ export default function MediaView({ onClose }: MediaViewerProps) {
   const [filter, setFilter] = useState<Filter>('all');
   const [sort, setSort] = useState<SortKey>('title-asc');
   // Phones only: search + filters are tucked behind a toggle (desktop always shows them).
-  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(true);
 
   const searchRef = useRef<HTMLInputElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -106,31 +107,14 @@ export default function MediaView({ onClose }: MediaViewerProps) {
 
   const toolbar = (
     <div className="flex w-full flex-col gap-4">
-      <button
-        type="button"
-        onClick={() => setFiltersOpen((open) => !open)}
-        aria-expanded={filtersOpen}
-        aria-controls="media-filters"
-        className="r-btn w-full !justify-between sm:hidden"
+      <div
+        id="media-filters"
+        className={[
+          'flex flex-col gap-4',
+          filtersOpen ? '' : '!hidden',
+        ].join(' ')}
       >
-        <span className="flex items-center gap-2">
-          <SlidersHorizontal size={14} strokeWidth={3} aria-hidden="true" />
-          Search &amp; filters
-          {activeCount > 0 && <span className="r-tag !px-1.5 !py-1">{activeCount}</span>}
-        </span>
-        <span className="flex items-center gap-2 text-r-dim">
-          {visible.length}/{media.length}
-          <ChevronDown
-            size={14}
-            strokeWidth={3}
-            aria-hidden="true"
-            className={filtersOpen ? 'rotate-180' : ''}
-          />
-        </span>
-      </button>
-
-      <div id="media-filters" className={['flex flex-col gap-4', filtersOpen ? '' : 'max-sm:hidden'].join(' ')}>
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch">
+      <div className="flex flex-col gap-3 landscape:flex-row landscape:items-stretch">
         <label className="relative flex min-w-0 flex-1 items-center border-2 border-edge bg-r-bg focus-within:shadow-[4px_4px_0_0_var(--maroon-hi)]">
           <span className="sr-only">Search titles</span>
           <Search size={18} strokeWidth={3} aria-hidden="true" className="pointer-events-none absolute left-3 text-r-dim" />
@@ -160,14 +144,15 @@ export default function MediaView({ onClose }: MediaViewerProps) {
           )}
         </label>
 
-        <RetroSelect label="Sort by" value={sort} options={SORT_OPTIONS} onChange={setSort} className="lg:w-[300px]" />
+        <RetroSelect label="Sort by" value={sort} options={SORT_OPTIONS} onChange={setSort} className="landscape:w-[260px]" />
       </div>
+      <div className={filtersOpen ? 'contents' : 'hidden'}>
 
       <div className="flex items-center justify-between gap-3">
         <div
           role="group"
           aria-label="Filter by category"
-          className="-mx-1 flex flex-nowrap gap-2.5 overflow-x-auto px-1 py-1 sm:flex-wrap sm:overflow-visible"
+          className="flex flex-wrap gap-2.5"
         >
           {mediaFilters.map((option) => {
             const active = option.value === filter;
@@ -190,11 +175,13 @@ export default function MediaView({ onClose }: MediaViewerProps) {
             );
           })}
         </div>
-        <span className="shrink-0 font-pixel text-[8px] uppercase text-r-dim sm:hidden" aria-live="polite">
+        <span className="shrink-0 font-pixel text-[8px] uppercase text-r-dim hidden" aria-live="polite">
           {visible.length}/{media.length}
         </span>
       </div>
       </div>
+      </div>
+      <FilterHandle open={filtersOpen} onToggle={() => setFiltersOpen((v) => !v)} controls="media-filters" />
     </div>
   );
 
@@ -202,7 +189,7 @@ export default function MediaView({ onClose }: MediaViewerProps) {
     <RetroOverlay label="Media library" onClose={onClose} toolbar={toolbar} accent="media">
       <div ref={bodyRef} className="w-full">
         {/* Intro card, same style as the boxes on the main page */}
-        <FolderBanner icon="media" title="Media archive" className="mb-8 lg:mb-10">
+        <FolderBanner icon="media" title="Media archive" className="mb-6">
           <p>Everything I&apos;ve watched, read, and binged—all in one place.</p>
           <p className="text-[18px] opacity-80 sm:text-[19px]">Note: This is a personal catalog and retrospective log, not a streaming site.</p>
         </FolderBanner>
@@ -223,7 +210,7 @@ export default function MediaView({ onClose }: MediaViewerProps) {
                 </button>
               </div>
             ) : (
-          <ul className="grid gap-x-5 gap-y-7 pb-4 [grid-template-columns:repeat(auto-fill,minmax(140px,1fr))] sm:gap-x-6 sm:gap-y-8 sm:[grid-template-columns:repeat(auto-fill,minmax(180px,1fr))] lg:gap-x-8 lg:gap-y-10 lg:[grid-template-columns:repeat(auto-fill,minmax(250px,1fr))] min-[1600px]:[grid-template-columns:repeat(auto-fill,minmax(300px,1fr))]">
+          <ul className="grid pb-2 landscape:grid-cols-[repeat(4,minmax(0,1fr))] landscape:gap-8 portrait:grid-cols-[repeat(4,minmax(0,1fr))] portrait:gap-x-5 portrait:gap-y-4">
             {visible.map((item) => (
               <li key={`${item.category}-${item.title}-${item.year}`}>
                 <MediaCard item={item} />
@@ -255,12 +242,12 @@ function MediaCard({ item }: { item: MediaItem }) {
           className="aspect-[2/3] w-full border-b-2 border-edge bg-r-panel object-cover"
         />
       </div>
-      <div className="flex flex-col gap-3 p-2.5 sm:p-3 lg:gap-4 lg:p-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="r-tag">{item.category}</span>
-          <span className="r-tag">{item.year}</span>
+      <div className="flex flex-col gap-3 p-2.5">
+        <div className="flex flex-nowrap items-center gap-2 whitespace-nowrap portrait:gap-1.5">
+          <span className="r-tag portrait:px-1">{item.category}</span>
+          <span className="r-tag portrait:px-1">{item.year}</span>
         </div>
-        <h3 className="text-[9px] leading-[1.6] text-r-text sm:text-[10px] lg:text-[13px]">{item.title}</h3>
+        <h3 className="text-[9px] leading-[1.6] text-r-text landscape:text-[10px]">{item.title}</h3>
       </div>
     </a>
   );

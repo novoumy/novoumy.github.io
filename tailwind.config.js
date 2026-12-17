@@ -1,3 +1,5 @@
+import plugin from 'tailwindcss/plugin';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
@@ -41,5 +43,14 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // The site has exactly two layouts (see src/lib/useStageScale.ts). These variants target them directly:
+    //   landscape:grid-cols-4  ->  only in the horizontal 4:3 stage
+    //   portrait:grid-cols-2   ->  only in the vertical 3:4 stage
+    // `html[data-stage]` is kept in sync by useStage(), so folder windows never depend on the real window size.
+    plugin(({ addVariant }) => {
+      addVariant('landscape', "html[data-stage='landscape'] &");
+      addVariant('portrait', "html[data-stage='portrait'] &");
+    }),
+  ],
 };

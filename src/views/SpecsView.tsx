@@ -33,13 +33,13 @@ const iconFor = (label: string): string => {
 // One part, boxed so each item reads as its own button.
 function SpecRow({ part }: { part: SpecPart }) {
   return (
-    <li className="flex min-w-0 justify-center sm:justify-start">
+    <li className="flex min-w-0">
       <a
         href={part.link}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`${part.name} on ${part.linkLabel}, opens in a new tab`}
-        className="spec-card r-box r-box-hover group flex h-[88px] w-[300px] max-w-full items-center gap-3 p-3"
+        className="spec-card r-box r-box-hover group flex h-[88px] w-full items-center gap-3 p-3"
       >
         <SpecPixelIcon name={iconFor(part.label)} size={32} className="spec-icon shrink-0" />
 
@@ -60,15 +60,15 @@ function SpecRow({ part }: { part: SpecPart }) {
 export default function SpecsView({ onClose }: { onClose: () => void }) {
   return (
     <RetroOverlay label="Specs" onClose={onClose} accent="specs">
-      <div className="flex w-full min-w-0 max-w-full flex-col gap-10 pb-3">
+      <div className="flex w-full min-w-0 max-w-full flex-col gap-8 pb-3">
         <FolderBanner icon="specs" title="PC setup">
           <p>these are the specs of my PC setup and my Peripherals!!</p>
         </FolderBanner>
 
         {specGroups.map((group) => (
           <section key={group.title} className="w-full min-w-0">
-            <h2 className="mb-4 font-pixel text-[11px] uppercase leading-[1.5] sm:text-[13px]">&gt; {group.title}</h2>
-            <ul className="grid min-w-0 justify-center gap-3 [grid-template-columns:repeat(auto-fill,300px)] sm:justify-start sm:gap-5">
+            <h2 className="mb-4 font-pixel text-[11px] uppercase leading-[1.5] landscape:text-[12px]">&gt; {group.title}</h2>
+            <ul className="grid min-w-0 gap-3 landscape:grid-cols-[repeat(4,300px)] landscape:gap-5 portrait:grid-cols-[repeat(2,minmax(0,1fr))]">
               {group.parts.map((part) => (
                 <SpecRow key={part.label} part={part} />
               ))}

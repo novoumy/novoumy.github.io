@@ -18,9 +18,10 @@ function LinkGlyph({ icon = 'globe' }: { icon?: ArtistLink['icon'] }) {
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
 
-// The viewer is always laid out at its desktop size, then scaled down uniformly to fit the screen, so on a phone it keeps
-// exactly the same layout, proportions and shape as on desktop instead of re-stacking.
-const MODAL_WIDTH = 940;
+// The viewer is always side by side (piece, then artist), on wide and tall screens alike. The piece is sized from its
+// own shape to fit this box, the viewer wraps around it, and the whole thing is scaled uniformly to fit the screen.
+const PIECE_MAX = { width: 640, height: 760 };
+const MODAL_MAX_SCALE = 1.5;
 
 // Pop-up with the finished piece and its artist. Rendered into <body> (like the folder window itself).
 function ArtModal({ commission, number, onClose }: { commission: Commission; number: number; onClose: () => void }) {
@@ -28,6 +29,8 @@ function ArtModal({ commission, number, onClose }: { commission: Commission; num
   const overlayRef = useRef<HTMLDivElement>(null);
   const fitRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
+  const fit = Math.min(PIECE_MAX.width / commission.width, PIECE_MAX.height / commission.height);
+  const piece = { width: Math.round(commission.width * fit), height: Math.round(commission.height * fit) };
   const { artist } = commission;
   const label = `Commission #${pad(number)} by ${artist.name}`;
 
@@ -75,7 +78,7 @@ function ArtModal({ commission, number, onClose }: { commission: Commission; num
       const style = getComputedStyle(overlay);
       const availW = overlay.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
       const availH = overlay.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-      const next = Math.min(1, availW / fit.offsetWidth, availH / fit.offsetHeight);
+      const next = Math.min(MODAL_MAX_SCALE, availW / fit.offsetWidth, availH / fit.offsetHeight);
       setScale((prev) => (Math.abs(prev - next) < 0.001 ? prev : Math.max(next, 0.1)));
     };
     update();
@@ -98,7 +101,7 @@ function ArtModal({ commission, number, onClose }: { commission: Commission; num
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div ref={fitRef} className="shrink-0" style={{ width: MODAL_WIDTH, transform: `scale(${scale})`, transformOrigin: 'center center' }}>
+      <div ref={fitRef} className="w-max shrink-0" style={{ transform: `scale(${scale})`, transformOrigin: 'center center' }}>
       <div
         ref={ref}
         role="dialog"
@@ -110,26 +113,27 @@ function ArtModal({ commission, number, onClose }: { commission: Commission; num
         {/* The whole bar closes the viewer; the Close button's click (mouse or keyboard) bubbles up to it. */}
         <header data-no-sfx onClick={onClose} className="r-titlebar flex shrink-0 cursor-pointer items-center justify-between gap-3 px-5 py-3 hover:brightness-110">
           <h2 className="min-w-0 truncate text-[13px] uppercase">&gt; Art viewer</h2>
-          <button type="button" data-no-sfx aria-label="Close" className="r-close shrink-0">
+          <button type="button" data-no-sfx aria-label="Close" className="title-btn title-btn-close flex shrink-0 items-center gap-1.5 px-2.5 py-2 font-pixel text-[8px] uppercase leading-none">
             <X size={13} strokeWidth={3} aria-hidden="true" />
             <span>Close</span>
           </button>
         </header>
 
-        <div className="flex flex-row items-start gap-5 p-6">
-          {/* The piece */}
-          <div className="flex min-w-0 flex-1 justify-center">
-            <div className="w-fit max-w-full border-2 border-edge bg-white">
+        <div className="flex flex-row items-stretch gap-5 p-6">
+          {/* The piece: the frame hugs the image exactly */}
+          <div className="shrink-0 self-start border-2 border-edge">
             <img
               src={commission.image}
               alt={commission.title ? `${commission.title} by ${artist.name}` : label}
-              className="block max-h-[760px] w-auto max-w-full object-contain"
+              width={piece.width}
+              height={piece.height}
+              className="block max-w-none"
+              style={piece}
             />
-            </div>
           </div>
 
           {/* The artist */}
-          <aside className="flex w-[360px] shrink-0 flex-col gap-4">
+          <aside className="flex shrink-0 flex-col gap-4 w-[360px]">
             {/* Commission number: the first thing to read */}
             <p className="flex flex-col items-center gap-3 border-4 border-edge bg-primary px-4 py-4 text-center font-pixel uppercase leading-none text-ink">
               <span className="text-[10px]">Commission</span>
@@ -137,14 +141,14 @@ function ArtModal({ commission, number, onClose }: { commission: Commission; num
             </p>
 
             <div className="flex flex-col items-center gap-4 py-1 text-center">
-              <img src={artist.avatar} alt={`${artist.name} profile picture`} className="h-56 w-56 shrink-0 object-cover" />
+              <img src={artist.avatar} alt={`${artist.name} profile picture`} className="shrink-0 object-cover h-56 w-56" />
               <div className="flex min-w-0 max-w-full flex-col gap-3">
                 <span className="font-pixel text-[10px] uppercase leading-none text-ink-dim">Artist</span>
-                <span className="break-words text-[38px] leading-none">{artist.name}</span>
+                <span className="break-words leading-none text-[38px]">{artist.name}</span>
               </div>
             </div>
 
-            <ul className="flex flex-col gap-4">
+            <ul className="mt-auto flex flex-col gap-4">
               {artist.links.map((link) => (
                 <li key={link.url}>
                   <a href={link.url} target="_blank" rel="noopener noreferrer" className="art-link">
@@ -171,7 +175,7 @@ function ArtModal({ commission, number, onClose }: { commission: Commission; num
   );
 }
 
-// Art folder: character commissions as framed prints. Click one for the artist's info.
+// Art folder: character commissions as framed prints (GIFs loop on their own). Click one for the artist's info.
 export default function ArtView({ onClose }: { onClose: () => void }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const current = openIndex === null ? null : commissions[openIndex];
@@ -179,16 +183,21 @@ export default function ArtView({ onClose }: { onClose: () => void }) {
 
   return (
     <RetroOverlay label="Art" onClose={onClose} accent="art">
-      <div className="flex w-full min-w-0 flex-col gap-8 pb-4">
+      <div className="flex w-full min-w-0 flex-col gap-6 pb-4">
         {/* Header */}
         <FolderBanner icon="art" title={artIntro.title}>
             <p>{artIntro.text}</p>
           </FolderBanner>
 
         {/* Gallery */}
-        <ul className="grid w-full items-start gap-6 [grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))] lg:gap-8">
+        {/* Every piece shares one height and keeps its own width, so mixed shapes line up without cropping. */}
+        <ul className="flex w-full flex-wrap items-stretch justify-center landscape:gap-8 landscape:[--art-h:440px] portrait:gap-5 portrait:[--art-h:250px]">
           {commissions.map((commission, index) => (
-            <li key={commission.image} className="flex">
+            <li
+              key={commission.image}
+              className="flex"
+              style={{ width: `calc(var(--art-h) * ${commission.width / commission.height} + 4px)` }}
+            >
               <button
                 type="button"
                 onClick={() => setOpenIndex(index)}
@@ -196,8 +205,8 @@ export default function ArtView({ onClose }: { onClose: () => void }) {
                 aria-label={`Open commission ${pad(index + 1)} by ${commission.artist.name}`}
                 className="art-card r-box flex w-full flex-col overflow-hidden text-left"
               >
-                <img src={commission.image} alt="" loading="lazy" decoding="async" className="block h-auto w-full border-b-2 border-edge bg-white" />
-                <span className="block p-2.5 font-pixel text-[9px] leading-[1.6] text-r-text sm:p-3 sm:text-[10px] lg:p-4 lg:text-[13px]">
+                <img src={commission.image} alt="" decoding="async" width={commission.width} height={commission.height} className="block h-auto w-full border-b-2 border-edge" />
+                <span className="block p-2.5 font-pixel text-[9px] leading-[1.6] text-r-text landscape:text-[10px]">
                   by {commission.artist.name}
                 </span>
               </button>
@@ -205,7 +214,7 @@ export default function ArtView({ onClose }: { onClose: () => void }) {
           ))}
 
           {/* Placeholder for the next one */}
-          <li aria-hidden="true" className="art-slot flex min-h-[200px] items-center justify-center self-stretch p-4 text-center opacity-70">
+          <li aria-hidden="true" className="art-slot flex w-[calc(var(--art-h)*2/3)] items-center justify-center p-4 text-center opacity-70">
             <span className="text-[22px] leading-none">More Soon?</span>
           </li>
         </ul>

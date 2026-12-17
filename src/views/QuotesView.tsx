@@ -112,22 +112,22 @@ export default function QuotesView({ onClose }: { onClose: () => void }) {
 
   return (
     <RetroOverlay label="Quotes log" onClose={onClose} accent="quotes">
-      <div className="mb-8 flex justify-center pt-2 sm:mb-10">
+      <div className="mb-6 flex justify-center pt-1">
         <button
           type="button"
           onClick={roll}
           data-sfx="roll"
           disabled={quotes.length === 0}
-          className="r-btn group !gap-4 !px-6 !py-5 !text-[11px] !shadow-[6px_6px_0_0_var(--shadow)] active:!shadow-none sm:!text-[13px]"
+          className="r-btn group !gap-4 !px-6 !py-4 !text-[11px] !shadow-[6px_6px_0_0_var(--shadow)] active:!shadow-none landscape:!text-[12px]"
         >
           <span key={rolls} className={['block', rolls > 0 ? 'die-roll' : ''].join(' ')}>
-            <PixelDie className="h-10 w-10 sm:h-12 sm:w-12" />
+            <PixelDie className="h-10 w-10" />
           </span>
           <span>[ Roll random quote ]</span>
         </button>
       </div>
 
-      <ul className="grid w-full items-stretch gap-6 pb-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))] lg:gap-8">
+      <ul className="grid w-full items-stretch gap-5 pb-4 landscape:gap-8 landscape:grid-cols-[repeat(4,minmax(0,1fr))] portrait:grid-cols-[repeat(2,minmax(0,1fr))]">
         {quotes.map((quote, index) => {
           const isActive = index === active;
           return (

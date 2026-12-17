@@ -83,31 +83,34 @@ export default function SoundToggle({ className = '', variant = 'default' }: Sou
     >
       <div className="volume-panel pixel-tile bg-surface text-ink" data-open={open} aria-hidden={!open}>
         <div className="volume-panel-inner">
-          <input
-            type="range"
-            className="volume-range"
-            min={0}
-            max={VOLUME_MAX}
-            step={5}
-            value={shown}
-            tabIndex={open ? 0 : -1}
-            aria-label="Volume"
-            aria-valuetext={`${shown}%`}
-            style={{ '--fill': `${fill}%` } as CSSProperties}
-            onChange={(e) => {
-              const next = Number(e.target.value);
-              setVolume(next);
-              const now = performance.now();
-              if (now - lastVolumeSfxAt.current > 90 || next === 0 || next === VOLUME_MAX) {
-                playSfx('volume', next, true);
-                lastVolumeSfxAt.current = now;
-              }
-              if (isTouchOnly()) closeSoon(TOUCH_CLOSE_MS);
-            }}
-            onPointerUp={() => playSfx('volume', muted ? 0 : volume, true)}
-            onKeyUp={() => playSfx('volume', muted ? 0 : volume, true)}
-          />
-          <span className="volume-readout font-pixel text-[8px] leading-none">{shown}%</span>
+          <div className="volume-scale">
+            <span aria-hidden="true" className="volume-tick" />
+            <input
+              type="range"
+              className="volume-range"
+              min={0}
+              max={VOLUME_MAX}
+              step={5}
+              value={shown}
+              tabIndex={open ? 0 : -1}
+              aria-label="Volume"
+              aria-valuetext={`${shown} of ${VOLUME_MAX}`}
+              style={{ '--fill': `${fill}%` } as CSSProperties}
+              onChange={(e) => {
+                const next = Number(e.target.value);
+                setVolume(next);
+                const now = performance.now();
+                if (now - lastVolumeSfxAt.current > 90 || next === 0 || next === VOLUME_MAX) {
+                  playSfx('volume', next, true);
+                  lastVolumeSfxAt.current = now;
+                }
+                if (isTouchOnly()) closeSoon(TOUCH_CLOSE_MS);
+              }}
+              onPointerUp={() => playSfx('volume', muted ? 0 : volume, true)}
+              onKeyUp={() => playSfx('volume', muted ? 0 : volume, true)}
+            />
+          </div>
+          <span className="volume-readout font-pixel text-[8px] leading-none">{shown}</span>
         </div>
       </div>
 
@@ -116,13 +119,11 @@ export default function SoundToggle({ className = '', variant = 'default' }: Sou
         data-no-sfx
         aria-pressed={silent}
         aria-label={silent ? 'Unmute sound' : 'Mute sound'}
-        title={silent ? 'Sound off' : `Volume ${shown}%`}
+        title={silent ? 'Sound off' : `Volume ${shown}`}
         onClick={onButtonClick}
         className={[
-          'pixel-tile pixel-tile-interactive flex shrink-0 items-center justify-center gap-2 px-2 py-2 text-ink min-[860px]:px-3',
-          variant === 'folder'
-            ? 'folder-sound-toggle bg-surface-2 hover:border-maroon-hi hover:bg-primary-soft hover:text-ink'
-            : 'main-sound-toggle bg-surface-2 hover:border-maroon-hi hover:bg-primary-soft hover:text-ink',
+          'title-btn flex shrink-0 items-center justify-center gap-2 px-2 py-2 min-[860px]:px-3',
+          variant === 'folder' ? 'folder-sound-toggle' : 'main-sound-toggle',
         ].join(' ')}
       >
         <PixelSpeaker level={level} size={24} />

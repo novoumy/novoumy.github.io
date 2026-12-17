@@ -1,5 +1,6 @@
+import FilterHandle from '@/components/FilterHandle';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowLeft, ChevronDown, ExternalLink, Search, SlidersHorizontal, X } from '@/components/PixelUiIcons';
+import { ArrowLeft, ExternalLink, Search, X } from '@/components/PixelUiIcons';
 import RetroSelect from '@/components/RetroSelect';
 import RetroOverlay from '@/components/RetroOverlay';
 import {
@@ -202,7 +203,7 @@ function Achievements({ game }: { game: LibraryGame }) {
     const message = game.manual
       ? "Achievements aren't tracked for this entry."
       : isUnplayed(game)
-        ? 'Not played yet. Once it has playtime, the next Steam sync will pull its achievements.'
+        ? 'Not played yet. Once I put some playtime into it, achievements will show up here.'
         : 'No achievements to show: this game has none on Steam, or its stats are private.';
     return <p className="border-2 border-dashed border-line px-4 py-6 text-[22px] leading-tight text-r-dim">&gt; {message}</p>;
   }
@@ -232,7 +233,7 @@ function Achievements({ game }: { game: LibraryGame }) {
       {list.length === 0 ? (
         <p className="border-2 border-dashed border-line px-4 py-6 text-[22px] text-r-dim">&gt; nothing here.</p>
       ) : (
-        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 2xl:grid-cols-3">
+        <ul className="grid gap-3 landscape:grid-cols-[repeat(2,minmax(0,1fr))] portrait:grid-cols-[repeat(1,minmax(0,1fr))]">
           {shown.map((item) => (
             <AchievementItem key={item.id} item={item} />
           ))}
@@ -339,7 +340,7 @@ export default function GamesView({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<SortKey>('played');
   const [filter, setFilter] = useState<FilterKey>('all');
-  const [filtersOpen, setFiltersOpen] = useState(false); // phones only: filters collapse behind a toggle
+  const [filtersOpen, setFiltersOpen] = useState(true); // phones only: filters collapse behind a toggle
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [limit, setLimit] = useState(PAGE);
 
@@ -424,7 +425,7 @@ export default function GamesView({ onClose }: { onClose: () => void }) {
   const activeCount = (query.trim() ? 1 : 0) + (filter !== 'all' ? 1 : 0) + (sort !== 'played' ? 1 : 0);
 
   const statTiles = (
-    <div className="grid grid-cols-3 gap-2.5 sm:gap-4 lg:max-w-3xl">
+    <div className="grid grid-cols-3 gap-2.5 landscape:gap-4">
       <Stat short="Games" label="Total games" value={stats.count.toLocaleString('en-US')} />
       <Stat
         short="Hours"
@@ -443,28 +444,14 @@ export default function GamesView({ onClose }: { onClose: () => void }) {
 
   const toolbar = (
     <div className="flex w-full flex-col gap-4">
-      <div className="hidden sm:block">{statTiles}</div>
-
-      <button
-        type="button"
-        onClick={() => setFiltersOpen((value) => !value)}
-        aria-expanded={filtersOpen}
-        aria-controls="games-filters"
-        className="r-btn w-full !justify-between sm:hidden"
+      <div
+        id="games-filters"
+        className={[
+          'flex flex-col gap-4',
+          filtersOpen ? '' : '!hidden',
+        ].join(' ')}
       >
-        <span className="flex items-center gap-2">
-          <SlidersHorizontal size={14} strokeWidth={3} aria-hidden="true" />
-          Search &amp; filters
-          {activeCount > 0 && <span className="r-tag !px-1.5 !py-1">{activeCount}</span>}
-        </span>
-        <span className="flex items-center gap-2 text-r-dim">
-          {visible.length}/{all.length}
-          <ChevronDown size={14} strokeWidth={3} aria-hidden="true" className={filtersOpen ? 'rotate-180' : ''} />
-        </span>
-      </button>
-
-      <div id="games-filters" className={['flex flex-col gap-4', filtersOpen ? '' : 'max-sm:hidden'].join(' ')}>
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch">
+        <div className="flex flex-col gap-3 landscape:flex-row landscape:items-stretch">
           <label className="relative flex min-w-0 flex-1 items-center border-2 border-edge bg-r-bg focus-within:shadow-[4px_4px_0_0_var(--maroon-hi)]">
             <span className="sr-only">Search games</span>
             <Search size={18} strokeWidth={3} aria-hidden="true" className="pointer-events-none absolute left-3 text-r-dim" />
@@ -494,11 +481,11 @@ export default function GamesView({ onClose }: { onClose: () => void }) {
             )}
           </label>
 
-          <RetroSelect label="Sort by" value={sort} options={SORT_OPTIONS} onChange={setSort} className="lg:w-[300px]" />
+          <RetroSelect label="Sort by" value={sort} options={SORT_OPTIONS} onChange={setSort} className="landscape:w-[260px]" />
         </div>
 
         <div className="flex items-center gap-x-6">
-          <div role="group" aria-label="Filter games" className="-mx-1 flex flex-nowrap gap-2.5 overflow-x-auto px-1 py-1 sm:flex-wrap sm:overflow-visible">
+          <div role="group" aria-label="Filter games" className="flex flex-wrap gap-2.5">
             {FILTERS.map((option) => (
               <button key={option.value} type="button" aria-pressed={filter === option.value} onClick={() => setFilter(option.value)} className={pillClass(filter === option.value)}>
                 {option.label}
@@ -511,6 +498,7 @@ export default function GamesView({ onClose }: { onClose: () => void }) {
           </span>
         </div>
       </div>
+      <FilterHandle open={filtersOpen} onToggle={() => setFiltersOpen((v) => !v)} controls="games-filters" />
     </div>
   );
 
@@ -529,7 +517,7 @@ export default function GamesView({ onClose }: { onClose: () => void }) {
           <GameDetails key={selected.key} game={selected} onBack={back} />
         ) : (
           <>
-            <div className="mb-6 sm:hidden">{statTiles}</div>
+            <div className="mb-5">{statTiles}</div>
 
             {library.steamCount === 0 && (
               <p className="mb-6 border-2 border-dashed border-line px-4 py-4 text-[21px] leading-tight text-r-dim">
@@ -553,7 +541,7 @@ export default function GamesView({ onClose }: { onClose: () => void }) {
                 </button>
               </div>
             ) : (
-              <ul className="grid w-full grid-cols-[repeat(2,minmax(0,1fr))] gap-x-3 gap-y-5 pb-4 sm:gap-5 sm:[grid-template-columns:repeat(auto-fill,minmax(176px,1fr))] lg:gap-6">
+              <ul className="grid w-full pb-2 landscape:grid-cols-[repeat(7,minmax(0,1fr))] landscape:gap-6 portrait:grid-cols-[repeat(4,minmax(0,1fr))] portrait:gap-x-3 portrait:gap-y-4">
                 {visible.slice(0, limit).map((game) => (
                   <GameCard key={game.key} game={game} onOpen={open} />
                 ))}

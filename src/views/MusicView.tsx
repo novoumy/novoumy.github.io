@@ -49,7 +49,7 @@ export default function MusicView({ onClose }: { onClose: () => void }) {
 
   const toolbar = (
     <div className="flex w-full flex-col gap-4">
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch">
+      <div className="flex flex-col gap-3 landscape:flex-row landscape:items-stretch">
         <label className="relative flex min-w-0 flex-1 items-center border-2 border-edge bg-r-bg focus-within:shadow-[4px_4px_0_0_var(--maroon-hi)]">
           <span className="sr-only">Search tracks</span>
           <Search size={18} strokeWidth={3} aria-hidden="true" className="pointer-events-none absolute left-3 text-r-dim" />
@@ -85,7 +85,7 @@ export default function MusicView({ onClose }: { onClose: () => void }) {
   return (
     <RetroOverlay label="Music library" onClose={onClose} accent="music" toolbar={toolbar}>
       <div ref={bodyRef}>
-        <FolderBanner icon="music" title="Record crate" className="mb-10">
+        <FolderBanner icon="music" title="Record crate" className="mb-6">
           <p>all the songs I like are here.. enjoy! ^^</p>
         </FolderBanner>
 
@@ -105,7 +105,7 @@ export default function MusicView({ onClose }: { onClose: () => void }) {
             </button>
           </div>
         ) : (
-          <ul className="grid gap-x-8 gap-y-10 pb-6 [grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))] max-sm:gap-y-8">
+          <ul className="grid pb-2 landscape:grid-cols-[repeat(3,minmax(0,1fr))] landscape:gap-8 portrait:grid-cols-[repeat(2,minmax(0,1fr))] portrait:gap-4">
             {visible.map((track) => (
               <VinylCard key={track.id} track={track} />
             ))}
@@ -124,19 +124,19 @@ function VinylCard({ track }: { track: TrackItem }) {
   ];
 
   return (
-    <li className="r-box grid gap-4 p-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:gap-x-6 sm:gap-y-4 sm:p-5">
-      <div className="vinyl-scene mx-auto sm:mx-0" aria-hidden="true">
+    <li className="r-box grid min-w-0 gap-4 p-4 landscape:grid-cols-[auto_minmax(0,1fr)] landscape:content-start landscape:items-center landscape:gap-x-12 landscape:p-5">
+      <div className="vinyl-scene portrait:mx-auto" aria-hidden="true">
         <div className="vinyl-record" />
         <img src={track.coverUrl} alt="" loading="lazy" decoding="async" className="vinyl-cover" />
       </div>
 
-      <div className="flex min-w-0 flex-col gap-2">
-        <h3 className="break-words text-[11px] leading-[1.6] text-r-text sm:text-[12px]">{track.title}</h3>
-        <p className="truncate text-[24px] leading-none text-r-text sm:text-[26px]">{track.artist}</p>
+      <div className="flex min-w-0 flex-col gap-2 portrait:text-center">
+        <h3 className="break-words text-[11px] leading-[1.6] text-r-text">{track.title}</h3>
+        <p className="truncate text-[24px] leading-none text-r-text">{track.artist}</p>
         {track.album && <p className="truncate text-[19px] leading-none text-r-dim">{track.album}</p>}
       </div>
 
-      <div className="grid grid-cols-3 gap-2 sm:col-span-2 sm:gap-3">
+      <div className="grid grid-cols-3 gap-2 landscape:col-span-2 landscape:gap-3">
         {links.map(({ href, label, aria, Icon }) => (
           <a
             key={label}
@@ -144,9 +144,9 @@ function VinylCard({ track }: { track: TrackItem }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={aria}
-            className="r-link min-w-0 !px-2 !text-[7px] sm:!px-3 sm:!text-[8px]"
+            className="r-link min-w-0 !px-2 !text-[7px]"
           >
-            <Icon size={13} strokeWidth={2.5} aria-hidden="true" className="shrink-0 max-sm:hidden" />
+            <Icon size={13} strokeWidth={2.5} aria-hidden="true" className="shrink-0 portrait:hidden" />
             <span className="truncate">{label}</span>
           </a>
         ))}

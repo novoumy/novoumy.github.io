@@ -124,7 +124,7 @@ export default function RetroSelect<T extends string>({ value, options, onChange
           id={`${uid}-list`}
           role="listbox"
           aria-label={label}
-          className="absolute left-0 right-0 top-full z-40 mt-2 max-h-[60vh] overflow-y-auto border-2 border-edge bg-r-bg p-1 shadow-[4px_4px_0_0_var(--shadow),0_-2px_0_0_var(--shadow),0_2px_0_0_var(--shadow)]"
+          className="absolute left-0 right-0 top-full z-40 mt-2 max-h-[240px] overflow-y-auto border-2 border-edge bg-r-bg p-1 shadow-[4px_4px_0_0_var(--shadow),0_-2px_0_0_var(--shadow),0_2px_0_0_var(--shadow)]"
         >
           {options.map((option, index) => {
             const selected = option.value === value;

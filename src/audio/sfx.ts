@@ -105,7 +105,7 @@ export function playSfx(kind: SfxKind, step = 0, force = false) {
   const ctx = audio(force);
   if (!ctx) return;
   const j = jitter();
-  const gainScale = force ? Math.max(0.35, sfxLevel || 0.5) : sfxLevel;
+  const gainScale = force ? sfxLevel || 0.15 : sfxLevel;
 
   switch (kind) {
     case 'tab': {

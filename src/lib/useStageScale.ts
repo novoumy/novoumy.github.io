@@ -25,6 +25,15 @@ export const STAGES: Record<StageMode, StageSpec> = {
 // Narrow windows, and anything taller than it is wide, get the vertical 3:4 window.
 const PORTRAIT_BELOW_WIDTH = 860;
 
+// Folder windows (Media, Specs, ...) use the same two shapes and design canvas as the main window, but are scaled to
+// fill as much of the screen as their aspect ratio allows: a small fixed margin and no zoom cap.
+// Footprint = 4px gap + window + 8px for its drop shadow.
+export const FOLDER_STAGES: Record<StageMode, StageSpec> = {
+  landscape: { width: 1608, height: 1252 }, // 1600x1240 window
+  portrait: { width: 712, height: 1018 }, // 704x1006 window
+};
+const FOLDER_MARGIN = 16; // px per side
+
 const MIN_SCALE = 0.1;
 const MAX_SCALE: Record<StageMode, number> = { landscape: 1.75, portrait: 3 };
 // Phones keep a tight, fixed margin. On larger screens (e.g. a vertical PC monitor) the margin grows with the
@@ -53,12 +62,19 @@ export function computeScale(mode: StageMode): number {
   );
 }
 
+export function computeFolderScale(mode: StageMode): number {
+  if (typeof window === 'undefined') return 1;
+  const stage = FOLDER_STAGES[mode];
+  const { innerWidth, innerHeight } = window;
+  return Math.max(MIN_SCALE, Math.min((innerWidth - 2 * FOLDER_MARGIN) / stage.width, (innerHeight - 2 * FOLDER_MARGIN) / stage.height));
+}
+
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-export function useStage(): { mode: StageMode; scale: number } {
+export function useStage(): { mode: StageMode; scale: number; folderScale: number } {
   const [state, setState] = useState(() => {
     const mode = computeMode();
-    return { mode, scale: computeScale(mode) };
+    return { mode, scale: computeScale(mode), folderScale: computeFolderScale(mode) };
   });
 
   // Publish the active stage on <html> before paint so the scoped CSS applies on the very first frame.
@@ -74,7 +90,10 @@ export function useStage(): { mode: StageMode; scale: number } {
       frame = 0;
       const mode = computeMode();
       const scale = computeScale(mode);
-      setState((prev) => (prev.mode === mode && prev.scale === scale ? prev : { mode, scale }));
+      const folderScale = computeFolderScale(mode);
+      setState((prev) =>
+        prev.mode === mode && prev.scale === scale && prev.folderScale === folderScale ? prev : { mode, scale, folderScale },
+      );
     };
     const onResize = () => {
       if (!frame) frame = requestAnimationFrame(apply);

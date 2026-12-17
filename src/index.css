@@ -435,7 +435,6 @@
   .volume-range::-webkit-slider-runnable-track {
     height: 8px;
     background:
-      linear-gradient(var(--edge), var(--edge)) 50% 50% / 2px 14px no-repeat,
       linear-gradient(to right, var(--primary) var(--fill), var(--surface-3) var(--fill));
     border: 0;
   }
@@ -443,7 +442,6 @@
   .volume-range::-moz-range-track {
     height: 8px;
     background:
-      linear-gradient(var(--edge), var(--edge)) 50% 50% / 2px 14px no-repeat,
       linear-gradient(to right, var(--primary) var(--fill), var(--surface-3) var(--fill));
     border: 0;
   }
@@ -1063,3 +1061,15 @@ html[data-perf='lite'] .pixel-tile-interactive:hover { box-shadow: 0 0 0 2px rgb
 /* Softer icons: social/spec/tab glyphs use a tinted light instead of stark white; arrows stay muted. */
 .pixel-icon-well-social > svg, .pixel-icon-well-email > svg, [role="tab"] svg, .spec-card svg, .r-titlebar svg { color: var(--icon); }
 .pixel-tile-interactive > svg { color: var(--ink-dim); }
+
+/* Title bar buttons (sound, close): frameless, part of the bar until hovered or focused. */
+.title-btn { background: transparent; border: 0; color: var(--ink); cursor: pointer; }
+.title-btn:hover { background: rgb(255 255 255 / 0.14); }
+.title-btn-close:hover { background: var(--maroon); }
+.title-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+
+/* One see-through mark at 100 (the middle), drawn over the bar so the line is unbroken. */
+.volume-scale { position: relative; display: flex; flex: 1; min-width: 0; align-items: center; }
+.volume-scale .volume-range { width: 100%; }
+.volume-tick { position: absolute; z-index: 1; top: 50%; left: 50%; width: 2px; height: 18px; transform: translate(-50%, -50%);
+  background: rgb(var(--ink-rgb) / 0.5); pointer-events: none; }
