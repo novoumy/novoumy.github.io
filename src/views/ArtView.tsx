@@ -128,7 +128,7 @@ function ArtModal({ commission, number, onClose }: { commission: Commission; num
               alt={commission.title ? `${commission.title} by ${artist.name}` : label}
               width={piece.width}
               height={piece.height}
-              className="block max-w-none"
+              className={`block max-w-none${commission.pixelated ? ' [image-rendering:pixelated]' : ''}`}
               style={piece}
             />
           </div>
@@ -215,7 +215,7 @@ export default function ArtView({ onClose }: { onClose: () => void }) {
                 aria-label={`Open commission ${pad(index + 1)} by ${commission.artist.name}`}
                 className="art-card r-box flex w-full flex-col overflow-hidden text-left"
               >
-                <img src={commission.image} alt="" decoding="async" width={commission.width} height={commission.height} className="block h-auto w-full border-b-2 border-edge" />
+                <img src={commission.image} alt="" decoding="async" width={commission.width} height={commission.height} className={`block h-auto w-full border-b-2 border-edge${commission.pixelated ? ' [image-rendering:pixelated]' : ''}`} />
                 <span className="block p-2.5 font-pixel text-[9px] leading-[1.6] text-r-text landscape:text-[10px]">
                   by {commission.artist.name}
                 </span>

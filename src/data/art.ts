@@ -27,6 +27,7 @@ export interface Commission {
   artist: Artist;
   title?: string; // optional, e.g. 'Chibi sheet'
   year?: number; // optional, shown quietly next to the artist
+  pixelated?: boolean; // optional, keeps pixel art crisp when enlarged
 }
 
 // ---------------------------------------------------------------------------
@@ -51,6 +52,12 @@ const peccuro: Artist = {
   ],
 };
 
+const pyufy: Artist = {
+  name: 'pyufy',
+  avatar: '/images/art/pyufy.webp',
+  links: [{ label: 'VGen', url: 'https://vgen.co/pyufy', icon: 'globe' }],
+};
+
 // ---------------------------------------------------------------------------
 // Commissions (oldest first)
 // ---------------------------------------------------------------------------
@@ -67,6 +74,13 @@ export const commissions: Commission[] = [
     width: 1280,
     height: 1280,
     artist: peccuro,
+  },
+  {
+    image: '/images/art/commission-004.gif',
+    width: 320,
+    height: 320,
+    artist: pyufy,
+    pixelated: true,
   },
 ];
 
