@@ -58,12 +58,6 @@ const pyufy: Artist = {
   links: [{ label: 'VGen', url: 'https://vgen.co/pyufy', icon: 'globe' }],
 };
 
-const luu: Artist = {
-  name: 'luu',
-  avatar: '/images/art/luu.webp',
-  links: [{ label: 'VGen', url: 'https://vgen.co/Luu-art', icon: 'globe' }],
-};
-
 const bxllx: Artist = {
   name: 'Bxllx_is_onlinx',
   avatar: '/images/art/bxllx.webp',
@@ -94,13 +88,6 @@ export const commissions: Commission[] = [
     width: 1280,
     height: 1280,
     artist: peccuro,
-  },
-  {
-    number: 4,
-    image: '/images/art/commission-004.webp',
-    width: 1658,
-    height: 1658,
-    artist: luu,
   },
   {
     number: 5,
