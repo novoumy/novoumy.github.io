@@ -4,8 +4,7 @@
  * To add a new commission:
  *   1. Drop the image into  public/images/art/  (gif / webp / png / jpg, any shape; animated files play on their own).
  *   2. If the artist is new, add them to the "artists" block below (profile picture + links).
- *   3. Add ONE entry to the END of the "commissions" list. Order = commission order:
- *      the first entry is #001, the next #002, and so on (the number is automatic).
+ *   3. Add ONE entry to the END of the "commissions" list, with its commission number.
  */
 
 export interface ArtistLink {
@@ -21,6 +20,7 @@ export interface Artist {
 }
 
 export interface Commission {
+  number: number; // shown as #001, #002, ... (gaps are fine)
   image: string; // the finished piece
   width: number; // the image file's size in pixels, so any shape is framed without cropping or gaps
   height: number;
@@ -58,29 +58,71 @@ const pyufy: Artist = {
   links: [{ label: 'VGen', url: 'https://vgen.co/pyufy', icon: 'globe' }],
 };
 
+const luu: Artist = {
+  name: 'luu',
+  avatar: '/images/art/luu.webp',
+  links: [{ label: 'VGen', url: 'https://vgen.co/Luu-art', icon: 'globe' }],
+};
+
+const bxllx: Artist = {
+  name: 'Bxllx_is_onlinx',
+  avatar: '/images/art/bxllx.webp',
+  links: [{ label: 'VGen', url: 'https://vgen.co/Bxllx_is_onlinx', icon: 'globe' }],
+};
+
+const dewrdiee: Artist = {
+  name: 'dewrdiee.28',
+  avatar: '/images/art/dewrdiee.webp',
+  links: [{ label: 'Instagram', url: 'https://www.instagram.com/dewrdiee.28/', icon: 'instagram' }],
+};
+
 // ---------------------------------------------------------------------------
 // Commissions (oldest first)
 // ---------------------------------------------------------------------------
 
 export const commissions: Commission[] = [
   {
+    number: 1,
     image: '/images/art/animacion-novoumy.gif',
     width: 1333,
     height: 2000,
     artist: blurlume,
   },
   {
+    number: 2,
     image: '/images/art/commission-002.gif',
     width: 1280,
     height: 1280,
     artist: peccuro,
   },
   {
-    image: '/images/art/commission-004.gif',
+    number: 4,
+    image: '/images/art/commission-004.webp',
+    width: 1658,
+    height: 1658,
+    artist: luu,
+  },
+  {
+    number: 5,
+    image: '/images/art/commission-005.gif',
     width: 320,
     height: 320,
     artist: pyufy,
     pixelated: true,
+  },
+  {
+    number: 6,
+    image: '/images/art/commission-006.webp',
+    width: 1122,
+    height: 1402,
+    artist: bxllx,
+  },
+  {
+    number: 7,
+    image: '/images/art/commission-007.webp',
+    width: 1080,
+    height: 1528,
+    artist: dewrdiee,
   },
 ];
 

@@ -25,14 +25,14 @@ const PIECE_MAX = { width: 640, height: 760 };
 const MODAL_MAX_SCALE = 1.5;
 
 // Pop-up with the finished piece and its artist. Rendered into <body> (like the folder window itself).
-function ArtModal({ commission, number, onClose }: { commission: Commission; number: number; onClose: () => void }) {
+function ArtModal({ commission, onClose }: { commission: Commission; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const fitRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   const fit = Math.min(PIECE_MAX.width / commission.width, PIECE_MAX.height / commission.height);
   const piece = { width: Math.round(commission.width * fit), height: Math.round(commission.height * fit) };
-  const { artist } = commission;
+  const { artist, number } = commission;
   const label = `Commission #${pad(number)} by ${artist.name}`;
 
   useEffect(() => {
@@ -212,7 +212,7 @@ export default function ArtView({ onClose }: { onClose: () => void }) {
                 type="button"
                 onClick={() => setOpenIndex(index)}
                 aria-haspopup="dialog"
-                aria-label={`Open commission ${pad(index + 1)} by ${commission.artist.name}`}
+                aria-label={`Open commission ${pad(commission.number)} by ${commission.artist.name}`}
                 className="art-card r-box flex w-full flex-col overflow-hidden text-left"
               >
                 <img src={commission.image} alt="" decoding="async" width={commission.width} height={commission.height} className={`block h-auto w-full border-b-2 border-edge${commission.pixelated ? ' [image-rendering:pixelated]' : ''}`} />
@@ -233,8 +233,8 @@ export default function ArtView({ onClose }: { onClose: () => void }) {
         </ul>
       </div>
 
-      {current && openIndex !== null && (
-        <ArtModal commission={current} number={openIndex + 1} onClose={closeModal} />
+      {current && (
+        <ArtModal commission={current} onClose={closeModal} />
       )}
     </RetroOverlay>
   );
